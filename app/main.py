@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Request, Response, Security
+from fastapi import Body, Depends, FastAPI, Request, Response, Security
 from fastapi.responses import RedirectResponse
 from fastapi.security import APIKeyHeader
 
@@ -22,6 +22,7 @@ from fastapi.security import APIKeyHeader
 load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
 from . import asisten
+from . import contoh_swagger as contoh
 from . import forecast as fc
 from .errors import AEError, pasang_handler
 from .explain import buat_penjelasan
@@ -36,8 +37,23 @@ ERR = {"model": ErrorBody, "description": 'Format: {"error": {"code": "...", "me
 app = FastAPI(
     title="Bananettes AI Service",
     version="0.2.0",
-    description=("Layanan forecast, penjelasan, dan AI Assistant untuk Back-end Bananettes. "
-                 "Kontrak API v1.4, contract_version \"1\"."),
+    description=(
+        "Layanan forecast, penjelasan, dan AI Assistant untuk Back-end Bananettes. "
+        "Kontrak API v1.4, contract_version \"1\".\n\n"
+        "**Cara mencoba di halaman ini**\n"
+        "1. Klik **Authorize** (kanan atas), isi `X-API-Key` dengan nilai `AE_API_KEY`, lalu **Authorize** → **Close**.\n"
+        "2. Buka endpoint, klik **Try it out**.\n"
+        "3. Pilih contoh di menu **Examples** (body terisi otomatis), lalu **Execute**.\n\n"
+        "Semua error memakai format `{\"error\": {\"code\": \"...\", \"message\": \"...\"}}`. "
+        "Kode yang sering muncul: `UNAUTHORIZED` (401, API key salah/kosong), `INVALID_INPUT` (422, isi body tidak sesuai), "
+        "`AE_NOT_CONFIGURED` (503, secret belum diset di server). "
+        "Render Free tidur saat tidak dipakai; panggil `/health` dulu dan tunggu sekitar 1 menit."),
+    openapi_tags=[
+        {"name": "sistem", "description": "Cek layanan hidup dan versi model. Tanpa API key."},
+        {"name": "forecast", "description": "Prediksi permintaan besok dan rekomendasi jumlah produksi per produk (LightGBM + rule-round-v1)."},
+        {"name": "penjelasan", "description": "Kalimat penjelasan rekomendasi untuk pemilik, dibuat Gemini. Angka tidak diubah."},
+        {"name": "asisten", "description": "AI Assistant: tanya jawab dari dokumen Bananettes (RAG), intent, dan guardrails."},
+    ],
 )
 pasang_handler(app)
 
@@ -90,7 +106,7 @@ def health():
     dependencies=[Depends(wajib_api_key)],
     responses={400: ERR, 401: ERR, 422: ERR, 500: ERR},
 )
-def post_forecast(req: ForecastRequest) -> ForecastResponse:
+def post_forecast(req: ForecastRequest = Body(openapi_examples=contoh.FORECAST)) -> ForecastResponse:
     return fc.jalankan_forecast(req)
 
 
@@ -102,7 +118,7 @@ def post_forecast(req: ForecastRequest) -> ForecastResponse:
     dependencies=[Depends(wajib_api_key)],
     responses={401: ERR, 422: ERR, 429: ERR, 502: ERR, 503: ERR, 504: ERR},
 )
-async def post_explanations(req: ExplanationRequest) -> ExplanationResponse:
+async def post_explanations(req: ExplanationRequest = Body(openapi_examples=contoh.PENJELASAN)) -> ExplanationResponse:
     teks = await buat_penjelasan(req)
     return ExplanationResponse(explanation=teks, generator="gemini")
 
@@ -120,7 +136,7 @@ async def post_explanations(req: ExplanationRequest) -> ExplanationResponse:
     dependencies=[Depends(wajib_api_key)],
     responses={401: ERR, 422: ERR, 429: ERR, 502: ERR, 503: ERR, 504: ERR},
 )
-async def post_chat(req: ChatRequest, response: Response) -> ChatResponse:
+async def post_chat(response: Response, req: ChatRequest = Body(openapi_examples=contoh.CHAT)) -> ChatResponse:
     hasil = await asisten.jawab(req)
     if hasil._guardrail:
         response.headers["X-Assistant-Guardrail"] = hasil._guardrail

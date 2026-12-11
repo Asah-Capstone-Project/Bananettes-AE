@@ -1,0 +1,869 @@
+{
+  "contract_version": "1",
+  "target_date": "2026-12-09",
+  "timezone": "Asia/Makassar",
+  "products": [
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "name": "Banana Strudel",
+      "unit_label": "pcs"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "name": "Banana Nugget",
+      "unit_label": "pcs"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "name": "Banana Cake",
+      "unit_label": "pcs"
+    }
+  ],
+  "history_window": {
+    "start_date": "2026-11-04",
+    "end_date": "2026-12-08",
+    "missing_dates": "omitted"
+  },
+  "history": [
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-04",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-04",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-04",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-05",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-05",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-05",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-06",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-06",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-06",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-07",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-07",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-07",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-08",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-08",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-08",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-09",
+      "quantity_sold": 7,
+      "quantity_produced": 8,
+      "waste_quantity": 1,
+      "total_amount": "175000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-09",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-09",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-10",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-10",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-10",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-11",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-11",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-11",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-12",
+      "quantity_sold": 5,
+      "quantity_produced": 6,
+      "waste_quantity": 1,
+      "total_amount": "125000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-12",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-12",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-13",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-13",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-13",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-14",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-14",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-14",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-15",
+      "quantity_sold": 10,
+      "quantity_produced": 11,
+      "waste_quantity": 1,
+      "total_amount": "250000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-15",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-15",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-16",
+      "quantity_sold": 7,
+      "quantity_produced": 8,
+      "waste_quantity": 1,
+      "total_amount": "175000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-16",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-16",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-17",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-17",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-17",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-18",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-18",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-18",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-19",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-19",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-19",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-20",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-20",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-20",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-21",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-21",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-21",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-22",
+      "quantity_sold": 10,
+      "quantity_produced": 11,
+      "waste_quantity": 1,
+      "total_amount": "250000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-22",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-22",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-23",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-23",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-23",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-24",
+      "quantity_sold": 7,
+      "quantity_produced": 8,
+      "waste_quantity": 1,
+      "total_amount": "175000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-24",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-24",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-25",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-25",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-25",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-26",
+      "quantity_sold": 5,
+      "quantity_produced": 6,
+      "waste_quantity": 1,
+      "total_amount": "125000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-26",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-26",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-27",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-27",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-27",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-28",
+      "quantity_sold": 9,
+      "quantity_produced": 10,
+      "waste_quantity": 1,
+      "total_amount": "225000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-28",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-28",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-29",
+      "quantity_sold": 8,
+      "quantity_produced": 9,
+      "waste_quantity": 1,
+      "total_amount": "200000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-29",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-29",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-11-30",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-11-30",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-11-30",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-01",
+      "quantity_sold": 5,
+      "quantity_produced": 6,
+      "waste_quantity": 1,
+      "total_amount": "125000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-01",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-01",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-02",
+      "quantity_sold": 7,
+      "quantity_produced": 8,
+      "waste_quantity": 1,
+      "total_amount": "175000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-02",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-02",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-03",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-03",
+      "quantity_sold": 2,
+      "quantity_produced": 3,
+      "waste_quantity": 1,
+      "total_amount": "50000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-03",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-04",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-04",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-04",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-05",
+      "quantity_sold": 10,
+      "quantity_produced": 11,
+      "waste_quantity": 1,
+      "total_amount": "250000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-05",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-05",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-06",
+      "quantity_sold": 9,
+      "quantity_produced": 10,
+      "waste_quantity": 1,
+      "total_amount": "225000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-06",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-06",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-07",
+      "quantity_sold": 6,
+      "quantity_produced": 7,
+      "waste_quantity": 1,
+      "total_amount": "150000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-07",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-07",
+      "quantity_sold": 0,
+      "quantity_produced": 1,
+      "waste_quantity": 1,
+      "total_amount": "0.00"
+    },
+    {
+      "product_id": "11111111-1111-4111-8111-111111111111",
+      "sale_date": "2026-12-08",
+      "quantity_sold": 4,
+      "quantity_produced": 5,
+      "waste_quantity": 1,
+      "total_amount": "100000.00"
+    },
+    {
+      "product_id": "22222222-2222-4222-8222-222222222222",
+      "sale_date": "2026-12-08",
+      "quantity_sold": 1,
+      "quantity_produced": 2,
+      "waste_quantity": 1,
+      "total_amount": "25000.00"
+    },
+    {
+      "product_id": "33333333-3333-4333-8333-333333333333",
+      "sale_date": "2026-12-08",
+      "quantity_sold": 3,
+      "quantity_produced": 4,
+      "waste_quantity": 1,
+      "total_amount": "75000.00"
+    }
+  ]
+}

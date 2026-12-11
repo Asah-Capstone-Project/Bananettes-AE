@@ -275,7 +275,21 @@ copy .env.example .env      # lalu isi AE_API_KEY dan GEMINI_API_KEY
 .\.venv\Scripts\python -m uvicorn app.main:app --port 7860
 ```
 
-Buka http://localhost:7860/docs → **Authorize** → isi `AE_API_KEY` → pilih endpoint → **Try it out** → **Execute**.
+**Dokumentasi API (Swagger):** http://localhost:7860/docs, atau versi online https://bananettes-ae-us.onrender.com/docs
+(dokumen mentah OpenAPI: `/openapi.json`).
+
+1. Klik **Authorize** → isi `X-API-Key` dengan nilai `AE_API_KEY` → **Authorize** → **Close**.
+2. Buka endpoint → **Try it out**.
+3. Pilih contoh di menu **Examples** (body terisi otomatis) → **Execute**.
+
+| Endpoint | Contoh siap-coba di Swagger |
+|---|---|
+| `POST /v1/forecast` | 3 produk dengan riwayat 35 hari |
+| `POST /v1/explanations` | penjelasan untuk 3 rekomendasi |
+| `POST /v1/assistant/chat` | cara memakai aplikasi, rekomendasi besok (pakai `context`), produk terlaris (pakai `context`), SOP pre-order, pertanyaan di luar konteks |
+
+Contoh disimpan di `app/contoh_swagger.py` dan `app/contoh/*.json`. Jangan biarkan nilai bawaan `"string"` di body:
+isian yang tidak sesuai skema ditolak dengan 422 `INVALID_INPUT`.
 
 **Variabel lingkungan:** `AE_API_KEY` (wajib), `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_TIMEOUT_S`
 (default 15), `AE_MODEL` (`lightgbm` atau `baseline`), `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`), `GEMINI_EMBED_TIMEOUT_S`

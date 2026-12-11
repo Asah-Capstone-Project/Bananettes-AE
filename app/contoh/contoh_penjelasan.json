@@ -1,0 +1,37 @@
+{
+  "contract_version": "1",
+  "language": "id",
+  "max_words": 90,
+  "target_date": "2026-12-09",
+  "items": [
+    {
+      "product_name": "Banana Strudel",
+      "unit_label": "pcs",
+      "recommended_quantity": 4,
+      "predicted_demand": 3.64
+    },
+    {
+      "product_name": "Banana Nugget",
+      "unit_label": "pcs",
+      "recommended_quantity": 0,
+      "predicted_demand": 0.45
+    },
+    {
+      "product_name": "Banana Cake",
+      "unit_label": "pcs",
+      "recommended_quantity": 1,
+      "predicted_demand": 0.9
+    }
+  ],
+  "context": {
+    "history_start_date": "2026-11-04",
+    "history_end_date": "2026-12-08",
+    "recent_7_days": [
+      {
+        "product_name": "Banana Strudel",
+        "avg_sold": 6.6,
+        "avg_waste": 1.0
+      }
+    ]
+  }
+}
