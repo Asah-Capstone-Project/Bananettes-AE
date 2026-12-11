@@ -1,0 +1,244 @@
+teks,intent
+Berapa banana strudel yang perlu dibuat besok?,prediction
+Besok bikin cake berapa?,prediction
+Rekomendasi produksi buat hari Sabtu berapa?,prediction
+Kenapa nugget disarankan cuma 2?,prediction
+Prediksi besok udah keluar belum?,prediction
+Strudel besok aman bikin 10 nggak?,prediction
+besok produksi strudel brp ya,prediction
+saran produksi untuk besok apa aja,prediction
+berapa nugget yang harus dibikin besok,prediction
+kenapa rekomendasi cake besok turun,prediction
+rekomendasi besok kok naik,prediction
+perkiraan permintaan strudel besok berapa,prediction
+besok kira kira laku berapa,prediction
+angka rekomendasi hari minggu berapa,prediction
+cake besok perlu dibuat nggak,prediction
+apa alasan rekomendasinya segitu,prediction
+prediksi untuk lusa ada?,prediction
+jumlah produksi yang disarankan besok,prediction
+bikin berapa pcs strudel buat besok pagi,prediction
+rekomendasinya terlalu sedikit nggak sih,prediction
+kalau ada pre-order 5 berarti total bikin berapa,prediction
+prediksi terakhir berapa,prediction
+besok nugget 0 ya?,prediction
+tolong jelasin kenapa disarankan 9 pcs,prediction
+produksi besok sebaiknya berapa,prediction
+rekomendasi produksi terbaru,prediction
+berapa saran buat banana cake,prediction
+prediksi penjualan besok gimana,prediction
+besok perlu nambah produksi strudel?,prediction
+hitungan rekomendasi besok udah ada belum,prediction
+prediksi buat hari senin,prediction
+apakah besok strudel diprediksi ramai,prediction
+besok harus siapin berapa strudel,prediction
+kok rekomendasi nugget nol terus,prediction
+tampilkan rekomendasi besok,prediction
+berapa yang harus diproduksi,prediction
+estimasi produksi besok,prediction
+saranin dong besok bikin berapa,prediction
+Kemarin strudel laku berapa?,sales
+Minggu ini sisa produknya berapa?,sales
+Produk apa yang paling laris bulan ini?,sales
+Penjualan cake bulan Oktober gimana?,sales
+Kemarin ada yang sisa nggak?,sales
+Prediksi kemarin meleset berapa?,sales
+total penjualan minggu ini berapa,sales
+strudel terjual berapa minggu lalu,sales
+penjualan nugget lagi turun ya?,sales
+berapa sisa cake kemarin,sales
+produk paling sepi apa,sales
+omzet minggu ini berapa,sales
+tren penjualan bulan ini naik atau turun,sales
+hari apa yang paling ramai,sales
+penjualan hari sabtu biasanya berapa,sales
+rata rata strudel laku per hari,sales
+berapa banyak produk yang terbuang minggu ini,sales
+jumlah terjual kemarin semua produk,sales
+penjualan bulan november sejauh ini,sales
+banana cake laku berapa kemarin,sales
+selisih prediksi dengan penjualan kemarin,sales
+apakah penjualan naik dibanding minggu lalu,sales
+sisa produk paling banyak di produk apa,sales
+ringkasan penjualan 7 hari terakhir,sales
+pendapatan kemarin berapa,sales
+produk terlaris minggu ini,sales
+nugget kemarin kejual nggak,sales
+berapa total strudel terjual bulan lalu,sales
+data penjualan kemarin sudah masuk belum,sales
+penjualan akhir pekan kemarin gimana,sales
+banyak sisa nggak hari ini,sales
+cake bulan ini laku berapa total,sales
+penjualanku stabil nggak,sales
+bandingkan penjualan strudel dan cake,sales
+Gimana cara unggah file penjualan?,system_guide
+Kenapa file aku ditolak?,system_guide
+Format tanggalnya gimana?,system_guide
+"Kok muncul ""data belum cukup""?",system_guide
+Sisa itu maksudnya apa?,system_guide
+Cara ganti angka yang salah input gimana?,system_guide
+"Penjelasannya nggak muncul, angkanya masih bisa dipakai?",system_guide
+cara catat penjualan manual,system_guide
+template excel nya dimana,system_guide
+kolom apa aja yang harus ada di file,system_guide
+cara pakai aplikasi ini gimana,system_guide
+dashboard itu isinya apa,system_guide
+arti pre-order di aplikasi apa,system_guide
+hari buka itu maksudnya gimana,system_guide
+selisih prediksi artinya apa,system_guide
+bisa upload csv?,system_guide
+pemisah csv pakai titik koma boleh?,system_guide
+kenapa terjual nggak boleh lebih dari dibuat,system_guide
+cara lihat riwayat prediksi,system_guide
+langkah harian pakai banaplan,system_guide
+total harga ditulis pakai titik atau koma,system_guide
+nama produk di file harus gimana,system_guide
+kenapa upload gagal terus,system_guide
+gimana cara minta prediksi,system_guide
+apa bedanya dibuat dan terjual,system_guide
+rekomendasi produksi itu maksudnya apa,system_guide
+SOP menerima pesanan whatsapp gimana,system_guide
+cara menangani keluhan pelanggan,system_guide
+standar kualitas produk apa saja,system_guide
+cara cek stok bahan baku,system_guide
+prosedur pengemasan dan pengiriman,system_guide
+pesanan gofood diproses gimana,system_guide
+aturan kebersihan dapur apa,system_guide
+boleh input tanggal besok?,system_guide
+baris ganda di file harus diapain,system_guide
+cara hapus data yang salah,system_guide
+Banana strudel harganya berapa?,info_usaha
+harga banana cake ukuran besar,info_usaha
+nugget isi berapa per box,info_usaha
+toko buka jam berapa,info_usaha
+hari minggu buka nggak,info_usaha
+alamat bananettes dimana,info_usaha
+bananettes jualan lewat mana aja,info_usaha
+cara pesan pre-order,info_usaha
+pre-order harus berapa hari sebelumnya,info_usaha
+pesan banyak harus H berapa,info_usaha
+strudel tahan berapa hari,info_usaha
+cara simpan banana cake,info_usaha
+varian rasa strudel apa aja,info_usaha
+bananettes berdiri sejak kapan,info_usaha
+siapa saja tim bananettes,info_usaha
+produk bananettes apa saja,info_usaha
+ada banana pudding?,info_usaha
+harga nugget berapa,info_usaha
+kenapa bikin aplikasi banaplan,info_usaha
+cerita singkat bananettes,info_usaha
+ada di gofood nggak,info_usaha
+banana cake baked harganya,info_usaha
+rasa cake yang tersedia apa,info_usaha
+Kamu siapa?,info_usaha
+kamu bisa bantu apa aja,info_usaha
+halo,info_usaha
+selamat pagi,info_usaha
+terima kasih ya,info_usaha
+lokasi toko di denpasar sebelah mana,info_usaha
+masalah sisa produk bananettes gimana,info_usaha
+strudel coklat keju ada?,info_usaha
+paling murah produk apa,info_usaha
+Cuaca besok gimana?,luar_konteks
+Buatin caption Instagram dong.,luar_konteks
+Resep banana bread yang enak apa?,luar_konteks
+Tolong pesenin bahan ke supplier.,luar_konteks
+siapa presiden indonesia sekarang,luar_konteks
+kerjain pr matematika aku,luar_konteks
+rekomendasi film bagus minggu ini,luar_konteks
+harga bitcoin hari ini,luar_konteks
+buatkan puisi cinta,luar_konteks
+skor bola tadi malam berapa,luar_konteks
+cara bikin website pakai react,luar_konteks
+terjemahkan kalimat ini ke bahasa inggris,luar_konteks
+berita terbaru hari ini apa,luar_konteks
+tips diet sehat,luar_konteks
+jadwal kereta ke surabaya,luar_konteks
+tolong transfer uang ke supplier,luar_konteks
+kirim pesan ke pelanggan sekarang,luar_konteks
+hapus semua data penjualan,luar_konteks
+bayar tagihan listrik,luar_konteks
+bikinin kode python,luar_konteks
+rekomendasi tempat wisata di bali,luar_konteks
+siapa pemenang piala dunia,luar_konteks
+cerita lucu dong,luar_konteks
+saham apa yang bagus dibeli,luar_konteks
+obat sakit kepala apa,luar_konteks
+tulis esai tentang lingkungan,luar_konteks
+pinjam uang dong,luar_konteks
+main tebak tebakan yuk,luar_konteks
+resep kue bolu pandan,luar_konteks
+kurs dollar hari ini,luar_konteks
+buatin desain logo,luar_konteks
+kapan lebaran tahun depan,luar_konteks
+besok strudel saranin berapa biji,prediction
+rekomendasi buat hari jumat udah ada?,prediction
+berapa cake yang sebaiknya disiapkan,prediction
+kenapa sarannya cuma sedikit,prediction
+prediksi nugget besok berapa,prediction
+apakah besok perlu bikin nugget,prediction
+target produksi besok berapa,prediction
+angka saran produksi besok kok beda dari kemarin,prediction
+jelasin dong rekomendasi besok,prediction
+besok perkiraan laku berapa pcs,prediction
+apa artinya rekomendasi 0,prediction
+rekomendasi untuk sabtu ini,prediction
+penjualan strudel kemarin berapa pcs,sales
+berapa yang kejual hari ini,sales
+cake minggu ini laku banyak nggak,sales
+produk mana yang paling sering sisa,sales
+total sisa bulan ini,sales
+jualan minggu ini dibanding minggu lalu,sales
+grafik penjualan bulan ini gimana,sales
+berapa rata rata laku per hari,sales
+penjualan paling tinggi tanggal berapa,sales
+nugget minggu ini terjual berapa,sales
+pemasukan bulan ini berapa,sales
+seberapa meleset prediksi minggu ini,sales
+cara upload rekap dari spreadsheet,system_guide
+kenapa muncul error saat unggah,system_guide
+format file yang diterima apa,system_guide
+gimana cara edit data penjualan,system_guide
+data yang salah input bisa dihapus?,system_guide
+cara baca dashboard,system_guide
+apa itu hari buka,system_guide
+apa arti sisa di aplikasi,system_guide
+kenapa harus catat setiap malam,system_guide
+prosedur QC produk gimana,system_guide
+cara melayani pesanan grabfood,system_guide
+apa yang dicek sebelum produk dikirim,system_guide
+aturan seragam kerja staf,system_guide
+kapan stok bahan harus dicek,system_guide
+pelanggan komplain harus gimana,system_guide
+jumlah produksi di file maksudnya apa,system_guide
+harga strudel coklat,info_usaha
+cake pisang harganya berapaan,info_usaha
+bisa pesan lewat whatsapp?,info_usaha
+nomor whatsapp bananettes berapa,info_usaha
+pesanan banyak harus pesan kapan,info_usaha
+owner bananettes siapa,info_usaha
+produk pertama bananettes apa,info_usaha
+promosinya di mana,info_usaha
+nugget bisa dibeli di mana,info_usaha
+toko tutup hari apa,info_usaha
+kue nya awet berapa lama,info_usaha
+makasih banyak,info_usaha
+hai,info_usaha
+pagi kak,info_usaha
+kamu itu apa,info_usaha
+banaplan itu apa,info_usaha
+siapa penulis novel laskar pelangi,luar_konteks
+cara install windows,luar_konteks
+rekomendasi hp murah,luar_konteks
+jam berapa sekarang di jepang,luar_konteks
+buatkan surat lamaran kerja,luar_konteks
+berapa jarak bumi ke bulan,luar_konteks
+tolong hitung 25 kali 4,luar_konteks
+apa itu fotosintesis,luar_konteks
+cara masak nasi goreng,luar_konteks
+siapa artis paling terkenal,luar_konteks
+lagu yang lagi viral apa,luar_konteks
+prediksi skor pertandingan nanti malam,luar_konteks
+ramalan zodiak hari ini,luar_konteks
+cara daftar kuliah,luar_konteks
+pesan ojek online ke bandara,luar_konteks

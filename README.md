@@ -42,14 +42,32 @@ Bananettes/
 │   ├── lightgbm.joblib      # model terpilih (lightgbm-v1)
 │   ├── mlp.joblib           # model pembanding
 │   ├── metadata.json        # pengaturan, fitur, hasil evaluasi
-│   └── asisten.joblib       # indeks dokumen + klasifikasi intent (asisten-v2)
-├── eksperimen/rag-bge-m3/   # RAG awal Puterayasa (bge-m3 + reranker), tidak di-deploy
-├── requirements.txt, .python-version, Dockerfile, .env.example
+│   └── asisten.joblib       # indeks dokumen + klasifikasi intent (asisten-v2), hasil scripts/bangun_asisten.py
+├── asisten/
+│   ├── docs/                # sumber jawaban AI Assistant: 8 dokumen markdown + rute_aplikasi.json
+│   └── evaluasi/            # data uji: intent, retrieval, retrieval SOP, guardrails (CSV)
+├── scripts/
+│   ├── bangun_asisten.py    # membangun ulang model/asisten.joblib dari asisten/docs + PDF SOP
+│   ├── sop_pdf.py           # memotong PDF SOP owner per bagian (cara Puterayasa)
+│   └── evaluasi_asisten.py  # evaluasi intent, retrieval, dan guardrails
+├── eksperimen/rag-bge-m3/   # RAG awal Puterayasa (bge-m3 + reranker), tidak di-deploy; doc/ berisi PDF SOP owner
+├── requirements.txt, requirements-dev.txt, .python-version, Dockerfile, .env.example
 └── README.md
 ```
 
-Notebook analisis (baseline dan model), skrip pelatihan, 160 tes otomatis, dan skrip evaluasi ada di kode sumber AE
-(folder Drive tim `AE/AE Vinto`). Repo ini berisi bagian yang di-deploy.
+Notebook analisis (baseline dan model), skrip pelatihan, dan 160 tes otomatis ada di kode sumber AE
+(folder Drive tim `AE/AE Vinto`). Repo ini berisi bagian yang di-deploy beserta sumber dan skrip AI Assistant.
+
+**Mengubah isi jawaban AI Assistant.** Edit dokumen di `asisten/docs/` (satu bagian `##` = satu potongan pencarian), lalu
+bangun ulang indeks dan evaluasi (butuh `GEMINI_API_KEY` di `.env`):
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/bangun_asisten.py      # menulis ulang model/asisten.joblib
+python scripts/evaluasi_asisten.py    # laporan ke hasil_uji/
+```
+
+Commit `model/asisten.joblib` yang baru; Render memakai file itu saat deploy.
 
 ## 3. Sumber data
 

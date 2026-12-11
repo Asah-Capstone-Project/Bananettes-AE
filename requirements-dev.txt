@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.3.4
+# Hanya untuk membangun indeks asisten (baca PDF SOP): scripts/bangun_asisten.py
+pymupdf==2.2

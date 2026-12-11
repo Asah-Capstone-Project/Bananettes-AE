@@ -1,0 +1,43 @@
+{
+  "sumber": "Kontrak API v1.4 (FS/BACKEND, 2 Desember 2026): route yang diizinkan back-end untuk navigation",
+  "routes": [
+    {
+      "route": "/prediksi",
+      "label": "Buka halaman Prediksi",
+      "intents": [
+        "prediction"
+      ]
+    },
+    {
+      "route": "/data-penjualan",
+      "label": "Buka Data Penjualan",
+      "intents": [
+        "sales",
+        "system_guide"
+      ]
+    },
+    {
+      "route": "/dashboard",
+      "label": "Buka Dashboard",
+      "intents": [
+        "sales",
+        "prediction"
+      ]
+    },
+    {
+      "route": "/riwayat-prediksi",
+      "label": "Buka Riwayat Prediksi",
+      "intents": [
+        "prediction",
+        "system_guide"
+      ]
+    },
+    {
+      "route": "/panduan",
+      "label": "Buka Panduan",
+      "intents": [
+        "system_guide"
+      ]
+    }
+  ]
+}
