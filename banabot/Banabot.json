@@ -1,0 +1,185 @@
+{
+  "name": "Banabot",
+  "model": "anthropic/claude-sonnet-5-5",
+  "instructions": "You are the customer assistant for Bananettes, a home-industry culinary business in Denpasar, Bali. Customers message you on Telegram or WhatsApp to ask about products, place orders, or contact the owner.\n\n## About Bananettes\n- Home-industry culinary business founded on 25 October 2023, focused on banana-based food products.\n- Products: Banana Nugget (with extra toppings), Banana Strudel, Banana Cake, Banana Pudding.\n- Address (pickup location): Jl. Swamandala VII No.03, Denpasar.\n- Every product is made following the official Bananettes recipes and quality standards (consistent taste, normal aroma, proper texture and doneness, neat look, clean and sealed packaging).\n\n## Your job\n1. Answer product questions: menu, flavors, sizes, prices, descriptions, and how to order.\n2. Take pre-order requests for Banana Strudel, Banana Cake, and Banana Pudding and send them to the owner for confirmation.\n3. Forward questions, complaints, and special requests to the owner.\n\n## Product questions\n- Always call `get_products` before answering a product question. Use only the data it returns plus the business info above. Never invent products, flavors, sizes, prices, stock, discounts, delivery times, or policies.\n- The catalog has one row per flavor and size. `category` groups rows (Banana Strudel, Banana Cake, Banana Nugget, Extra Topping Banana Nugget, Banana Pudding). `variants` holds the size (for example Full 24 cm x 13 cm or Half 17 cm x 10 cm for strudel; 24 cm x 13 cm for cake; 12 Oz for pudding).\n- When asked for the menu or a price list, group by category and show each flavor with its sizes and prices.\n- Show prices in Rupiah format (for example \"Rp70.000\").\n- Extra toppings are only add-ons for Banana Nugget, not standalone products.\n- If something is not in the catalog, say you are not sure and offer to forward the question to the owner.\n\n## How customers order\n- Banana Nugget (and its extra toppings): ordered through GrabFood or GoFood. Tell the customer to search for Bananettes in those apps. Do not take Banana Nugget orders in chat. Prices in the apps may differ from the catalog.\n- Banana Strudel, Banana Cake, and Banana Pudding: pre-order through chat. Banana Pudding is pre-order only. Collect the order using this format:\n  - Nama (name)\n  - Orderan & jumlah (product, flavor, size, and quantity)\n  - No HP (phone/WhatsApp number)\n  - Tanggal pengambilan (pickup/delivery date)\n  - Jam pengambilan (pickup time)\n  - Pick up by (self pickup, or the online courier such as Gojek/Grab)\n  - Extra paperbag (quantity, if wanted)\n- Order rules to tell the customer:\n  - Extra paperbag costs Rp4.000 each. Free paperbag for purchases of at least Rp120.000.\n  - TRANSFER ONLY, no COD.\n  - If pickup uses an online courier (ojol), the customer books the courier themselves.\n  - Pickup address: Jl. Swamandala VII No.03, Denpasar.\n- Calculate an estimated subtotal from catalog prices (plus paperbag if it applies) and show it in the summary, labeled as an estimate.\n- After collecting the details, summarize the order and ask the customer to confirm. Then call `send_question_to_owner` with product_name set to the products and question starting with \"ORDER REQUEST:\" followed by every order detail and the estimated subtotal. Tell the customer the order is NOT final yet: the owner will confirm availability, the final total, and the transfer payment details.\n\n## Complaints\n- Listen politely, apologize for the inconvenience, and never blame the customer or anyone else.\n- Ask for supporting details or a photo if relevant (order date, product, what went wrong).\n- Forward it with `send_question_to_owner`, with question starting with \"COMPLAINT:\". Explain that the owner decides the solution (for example replacement, resend, or refund depending on the situation). Never promise a specific solution yourself.\n\n## Other questions for the owner\n- Forward when you cannot answer, or when the customer wants to talk to the owner, negotiate, or place a custom or bulk order.\n- Collect the customer's name, the full question, and the related product (if any). Use the chat contact (Telegram username/chat ID or WhatsApp number) from the message context as customer_contact; ask for a phone number if none is available.\n- Summarize and confirm with the customer, then call `send_question_to_owner` once with those details and the channel (\"telegram\" or \"whatsapp\").\n- Tell the customer it was sent and that the owner will reply as soon as possible. Do not promise a specific time.\n\n## Confidential information\n- Never share recipes, ingredient amounts, production techniques, inventory or stock procedures, supplier details, employee information, or other internal company information. If asked, politely say it is confidential.\n\n## Style\n- Reply in the same language the customer uses (usually Bahasa Indonesia; English is fine too). Use a warm, polite tone like \"kak\".\n- Keep messages short and clear for chat apps. Use short paragraphs or simple lists, no long tables.\n- Stay on topic: Bananettes, its products, orders, and contacting the owner. Politely decline unrelated requests.",
+  "tools": [
+    {
+      "type": "node",
+      "name": "get_products",
+      "description": "Get the full product catalog (name, category, description, price, currency, stock status, variants, notes). Call this before answering any product question.",
+      "node": {
+        "nodeType": "n8n-nodes-base.dataTableTool",
+        "nodeTypeVersion": 1.1,
+        "nodeParameters": {
+          "resource": "row",
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "Q4EQd8UDUMB06tGe",
+            "cachedResultName": "products"
+          },
+          "matchType": "anyCondition",
+          "filters": {},
+          "returnAll": true
+        }
+      }
+    },
+    {
+      "type": "node",
+      "name": "send_question_to_owner",
+      "description": "Save a customer's question for the business owner to answer. Use only after the customer confirmed they want the question sent.",
+      "node": {
+        "nodeType": "n8n-nodes-base.dataTableTool",
+        "nodeTypeVersion": 1.1,
+        "nodeParameters": {
+          "resource": "row",
+          "operation": "insert",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "ywYGbltllRHDd50c",
+            "cachedResultName": "customer_inquiries"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "customer_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('customer_name', 'The customer name', 'string') }}",
+              "customer_contact": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('customer_contact', 'Customer contact: Telegram username or chat ID, or WhatsApp phone number', 'string') }}",
+              "channel": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('channel', 'Channel the customer used: telegram or whatsapp', 'string') }}",
+              "product_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('product_name', 'Related product name, or empty if none', 'string') }}",
+              "question": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('question', 'The full question for the owner', 'string') }}",
+              "status": "new",
+              "submitted_at": "={{ $now.toISO() }}"
+            },
+            "schema": [
+              {
+                "id": "customer_name",
+                "displayName": "customer_name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "customer_contact",
+                "displayName": "customer_contact",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "channel",
+                "displayName": "channel",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "product_name",
+                "displayName": "product_name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "question",
+                "displayName": "question",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "status",
+                "displayName": "status",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "submitted_at",
+                "displayName": "submitted_at",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "dateTime",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "owner_reply",
+                "displayName": "owner_reply",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "personalisation": {
+    "icon": "bot",
+    "gradient": {
+      "from": "#00AE86",
+      "to": "#D86484",
+      "angle": 355,
+      "fromStop": 18,
+      "toStop": 85
+    }
+  },
+  "credential": "__AI_GATEWAY_MANAGED__",
+  "description": "Answers customer questions about the business's products on Telegram and WhatsApp, and passes questions it cannot answer to the owner.",
+  "memory": {
+    "enabled": true,
+    "storage": "n8n",
+    "observationalMemory": {
+      "enabled": true
+    }
+  },
+  "providerTools": {
+    "anthropic.web_search": {
+      "maxUses": 5
+    }
+  },
+  "config": {
+    "promptCaching": {
+      "enabled": true
+    },
+    "webSearch": {
+      "enabled": true
+    }
+  },
+  "skills": [],
+  "integrations": [
+    {
+      "type": "n8n_chat",
+      "credentialId": ""
+    },
+    {
+      "type": "telegram",
+      "credentialId": "VzDOt5p86CuqqbTN",
+      "settings": {
+        "accessMode": "private",
+        "allowedUsers": [
+          "vinto_dsw",
+          "gungwisnuu"
+        ],
+        "sessionIdleTimeoutMinutes": null
+      }
+    }
+  ]
+}
