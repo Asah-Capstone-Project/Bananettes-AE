@@ -52,6 +52,42 @@ def muat_model():
         return None
 
 
+FILE_LAKU = Path(__file__).resolve().parents[1] / "model" / "klasifikasi_laku.joblib"
+
+
+def status_laku_aktif() -> bool:
+    """Model tambahan klasifikasi-laku-v1 aktif kecuali AE_STATUS_LAKU=off (mis. bila back-end menolak field baru)."""
+    return os.getenv("AE_STATUS_LAKU", "on").strip().lower() not in {"off", "0", "false", "tidak"}
+
+
+@lru_cache(maxsize=1)
+def muat_model_laku():
+    """Memuat model klasifikasi laku sekali. None bila gagal; field peluang_laku/status_laku lalu null."""
+    try:
+        import joblib
+        artefak = joblib.load(FILE_LAKU)
+        log.info("Model %s dimuat dari %s", artefak.get("versi"), FILE_LAKU.name)
+        return artefak
+    except Exception:  # noqa: BLE001
+        log.exception("Model klasifikasi laku gagal dimuat, field peluang_laku dikosongkan")
+        return None
+
+
+def tebak_laku(fitur: pd.DataFrame) -> tuple[float | None, str | None]:
+    """Peluang laku dan statusnya dari satu baris fitur. (None, None) bila model tidak tersedia atau gagal."""
+    artefak = muat_model_laku() if status_laku_aktif() else None
+    if artefak is None:
+        return None, None
+    try:
+        peluang = float(artefak["model"].predict_proba(fitur[artefak["fitur"]])[0, 1])
+        if not math.isfinite(peluang):
+            return None, None
+        return round(peluang, 3), ("laku" if peluang >= artefak["ambang"] else "preorder")
+    except Exception:  # noqa: BLE001
+        log.exception("Klasifikasi laku gagal, field dikosongkan")
+        return None, None
+
+
 def versi_aktif() -> str:
     if mode_model() == "lightgbm" and muat_model() is not None:
         return VERSI_LGBM
@@ -124,6 +160,8 @@ def validasi_respons(req: ForecastRequest, resp: ForecastResponse) -> None:
             raise AssertionError("predicted_lower/upper harus sama-sama null atau sama-sama terisi")
         if lo is not None and not (lo <= it.predicted_demand <= hi):
             raise AssertionError("harus lower <= demand <= upper")
+        if (it.peluang_laku is None) != (it.status_laku is None):
+            raise AssertionError("peluang_laku dan status_laku harus sama-sama null atau sama-sama terisi")
 
 
 # ------------------------------------------------------------------ utama
@@ -142,13 +180,21 @@ def jalankan_forecast(req: ForecastRequest) -> ForecastResponse:
         demand = pp.rata7(seri, t)
         dipakai = VERSI_BASELINE
         nama = pp.petakan_produk(p.name)
-        if model is not None and nama in pp.PRODUK:
+        peluang, status = None, None
+        fitur = None
+        if nama in pp.PRODUK:
             try:
                 fitur = pd.DataFrame([pp.fitur_satu(seri, t, pp.PRODUK.index(nama))])
-                demand = float(model.predict(fitur)[0])
-                dipakai = VERSI_LGBM
             except Exception:  # noqa: BLE001
-                log.exception("Prediksi LightGBM gagal untuk %s, memakai baseline", p.product_id)
+                log.exception("Fitur gagal dihitung untuk %s, memakai baseline", p.product_id)
+        if fitur is not None:
+            peluang, status = tebak_laku(fitur)
+            if model is not None:
+                try:
+                    demand = float(model.predict(fitur)[0])
+                    dipakai = VERSI_LGBM
+                except Exception:  # noqa: BLE001
+                    log.exception("Prediksi LightGBM gagal untuk %s, memakai baseline", p.product_id)
         sumber.add(dipakai)
         demand = round(max(0.0, demand), 2)
         items.append(ForecastItem(
@@ -157,6 +203,8 @@ def jalankan_forecast(req: ForecastRequest) -> ForecastResponse:
             recommended_quantity=aturan_rekomendasi(demand),
             predicted_lower=None,
             predicted_upper=None,
+            peluang_laku=peluang,
+            status_laku=status,
         ))
 
     model_version = "+".join(v for v in (VERSI_LGBM, VERSI_BASELINE) if v in sumber)

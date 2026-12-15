@@ -1,0 +1,4 @@
+model,balanced,tidak,"ambang 0,5",ambang terbaik
+LightGBM,0.7606,0.7476,0.719,0.7606
+Logistic Regression,0.8084,0.796,0.7788,0.8084
+Random Forest,0.7967,0.7967,0.7967,0.7967

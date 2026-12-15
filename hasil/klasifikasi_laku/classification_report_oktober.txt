@@ -1,0 +1,12 @@
+              precision    recall  f1-score   support
+
+    preorder      0.630     0.919     0.747        37
+        laku      0.889     0.545     0.676        44
+
+    accuracy                          0.716        81
+   macro avg      0.759     0.732     0.712        81
+weighted avg      0.770     0.716     0.709        81
+
+Confusion matrix:
+[[34  3]
+ [20 24]]
