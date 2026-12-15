@@ -9,3 +9,5 @@ __pycache__/
 pelatihan/data/
 hasil/prediksi_oktober.csv
 hasil/ringkasan.json
+hasil/klasifikasi_laku/prediksi_oktober.csv
+hasil/klasifikasi_laku/ringkasan.json

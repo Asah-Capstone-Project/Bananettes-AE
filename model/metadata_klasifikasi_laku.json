@@ -1,0 +1,169 @@
+{
+  "versi": "klasifikasi-laku-v1",
+  "tugas": "klasifikasi biner per produk: besok laku (terjual > 0) atau preorder (terjual = 0)",
+  "kelas": {
+    "0": "preorder",
+    "1": "laku"
+  },
+  "terpilih_berdasarkan_validasi": "Logistic Regression",
+  "aturan_pemilihan": "F1 makro rata-rata validasi Agustus dan September tertinggi; data Oktober tidak dipakai",
+  "fitur": [
+    "produk_idx",
+    "hari_ke",
+    "akhir_pekan",
+    "libur_nasional",
+    "jeda_hari",
+    "lag1",
+    "lag7",
+    "rata7",
+    "rata_hari_sama4",
+    "rata28",
+    "maks7",
+    "persen_nol28"
+  ],
+  "keseimbangan_kelas": {
+    "Banana Cake": {
+      "laku": 39,
+      "jumlah": 123,
+      "preorder": 84,
+      "persen_preorder": 68.3
+    },
+    "Banana Nugget": {
+      "laku": 41,
+      "jumlah": 123,
+      "preorder": 82,
+      "persen_preorder": 66.7
+    },
+    "Banana Strudel": {
+      "laku": 116,
+      "jumlah": 123,
+      "preorder": 7,
+      "persen_preorder": 5.7
+    },
+    "Semua produk": {
+      "laku": 196,
+      "jumlah": 369,
+      "preorder": 173,
+      "persen_preorder": 46.9
+    }
+  },
+  "f1_validasi": {
+    "Logistic Regression": 0.8084,
+    "Random Forest": 0.7967,
+    "LightGBM": 0.7606,
+    "Baseline: laku bila kemarin laku": 0.6786,
+    "Baseline: laku bila minggu lalu laku": 0.7061,
+    "Baseline: laku bila rata-rata 7 hari >= 0,5": 0.732
+  },
+  "uji_oktober": {
+    "Logistic Regression": {
+      "F1 makro validasi": 0.8084,
+      "F1 makro": 0.7117,
+      "F1 laku": 0.6761,
+      "F1 preorder": 0.7473,
+      "Precision preorder": 0.6296,
+      "Recall preorder": 0.9189,
+      "Akurasi": 0.716
+    },
+    "Random Forest": {
+      "F1 makro validasi": 0.7967,
+      "F1 makro": 0.7264,
+      "F1 laku": 0.7027,
+      "F1 preorder": 0.75,
+      "Precision preorder": 0.6471,
+      "Recall preorder": 0.8919,
+      "Akurasi": 0.7284
+    },
+    "LightGBM": {
+      "F1 makro validasi": 0.7606,
+      "F1 makro": 0.7133,
+      "F1 laku": 0.6849,
+      "F1 preorder": 0.7416,
+      "Precision preorder": 0.6346,
+      "Recall preorder": 0.8919,
+      "Akurasi": 0.716
+    },
+    "Baseline: laku bila rata-rata 7 hari >= 0,5": {
+      "F1 makro validasi": 0.732,
+      "F1 makro": 0.7302,
+      "F1 laku": 0.7835,
+      "F1 preorder": 0.6769,
+      "Precision preorder": 0.7857,
+      "Recall preorder": 0.5946,
+      "Akurasi": 0.7407
+    },
+    "Baseline: laku bila minggu lalu laku": {
+      "F1 makro validasi": 0.7061,
+      "F1 makro": 0.6634,
+      "F1 laku": 0.6966,
+      "F1 preorder": 0.6301,
+      "Precision preorder": 0.6389,
+      "Recall preorder": 0.6216,
+      "Akurasi": 0.6667
+    },
+    "Baseline: laku bila kemarin laku": {
+      "F1 makro validasi": 0.6786,
+      "F1 makro": 0.6634,
+      "F1 laku": 0.6966,
+      "F1 preorder": 0.6301,
+      "Precision preorder": 0.6389,
+      "Recall preorder": 0.6216,
+      "Akurasi": 0.6667
+    }
+  },
+  "uji_oktober_per_produk": {
+    "Banana Strudel": {
+      "F1 makro": 0.4706,
+      "F1 laku": 0.9412,
+      "F1 preorder": 0.0,
+      "Precision preorder": 0.0,
+      "Recall preorder": 0.0,
+      "Akurasi": 0.8889,
+      "jumlah hari": 27.0,
+      "hari laku": 24.0
+    },
+    "Banana Nugget": {
+      "F1 makro": 0.46,
+      "F1 laku": 0.0,
+      "F1 preorder": 0.92,
+      "Precision preorder": 0.8519,
+      "Recall preorder": 1.0,
+      "Akurasi": 0.8519,
+      "jumlah hari": 27.0,
+      "hari laku": 4.0
+    },
+    "Banana Cake": {
+      "F1 makro": 0.2895,
+      "F1 laku": 0.0,
+      "F1 preorder": 0.5789,
+      "Precision preorder": 0.4074,
+      "Recall preorder": 1.0,
+      "Akurasi": 0.4074,
+      "jumlah hari": 27.0,
+      "hari laku": 16.0
+    }
+  },
+  "confusion_matrix_oktober": {
+    "label": [
+      "preorder",
+      "laku"
+    ],
+    "matriks": [
+      [
+        34,
+        3
+      ],
+      [
+        20,
+        24
+      ]
+    ]
+  },
+  "data_latih_deploy": "2026-06-09 s/d 2026-10-31",
+  "pengaturan": {
+    "model": "Logistic Regression",
+    "class_weight": "balanced",
+    "ambang": 0.6,
+    "C": 0.1
+  }
+}

@@ -42,7 +42,8 @@ Bananettes/
 │   ├── lightgbm.joblib      # model terpilih (lightgbm-v1)
 │   ├── mlp.joblib           # model pembanding
 │   ├── metadata.json        # pengaturan, fitur, hasil evaluasi
-│   └── asisten.joblib       # indeks dokumen + klasifikasi intent (asisten-v2), hasil scripts/bangun_asisten.py
+│   ├── asisten.joblib       # indeks dokumen + klasifikasi intent (asisten-v2), hasil scripts/bangun_asisten.py
+│   └── klasifikasi_laku.joblib # model tambahan klasifikasi-laku-v1 (+ metadata_klasifikasi_laku.json), bagian 6.1
 ├── asisten/
 │   ├── docs/                # sumber jawaban AI Assistant: 8 dokumen markdown + rute_aplikasi.json
 │   └── evaluasi/            # data uji: intent, retrieval, retrieval SOP, guardrails (CSV)
@@ -55,6 +56,7 @@ Bananettes/
 │   ├── analisis_aturan.py   # memilih aturan rekomendasi (lima calon)
 │   ├── efek_tuning.py       # pengaturan bawaan vs hasil tuning
 │   ├── metrik_uji.py        # MAE, RMSE, WAPE, MAPE uji Oktober
+│   ├── latih_klasifikasi_laku.py # model tambahan: besok laku atau tidak (bagian 6.1)
 │   └── data/                # tempat data penjualan saat melatih ulang (tidak di-commit)
 ├── hasil/                   # bukti evaluasi: perbandingan model, log tuning, efek tuning, metrik uji, aturan rekomendasi, laporan uji AI Assistant
 ├── eksperimen/rag-bge-m3/   # RAG awal Puterayasa (bge-m3 + reranker), tidak di-deploy; doc/ berisi PDF SOP owner
@@ -203,6 +205,70 @@ Augmentasi data tidak dipakai: membuat data penjualan buatan berisiko mengubah p
 **Keseimbangan kelas:** model ini regresi (memprediksi jumlah terjual), jadi tidak ada kelas yang perlu diseimbangkan. Banyaknya
 hari tanpa penjualan pada Nugget dan Cake ditangani lewat objective L1 dan fitur `persen_nol28`. Keseimbangan data intent
 AI Assistant dibahas di bagian 9.
+
+### 6.1 Model tambahan: klasifikasi "besok laku atau tidak" (`klasifikasi-laku-v1`)
+
+**Tujuan.** Model regresi di atas menjawab *berapa* yang perlu dibuat. Model tambahan ini menjawab *perlu stok atau cukup
+pre-order*: besok, apakah produk ini terjual minimal 1 pcs? Dua kelas: **laku** (terjual > 0) dan **preorder** (terjual = 0).
+Kelas preorder menjadi saran bagi owner untuk membuka pre-order dan tidak membuat stok, sesuai cara Bananettes mengurangi sisa.
+Fitur dan data sama dengan model regresi (`app/preprocessing.py`, 369 baris = 123 hari buka × 3 produk, 9 Juni – 31 Oktober 2026).
+
+**Keseimbangan kelas** (`hasil/klasifikasi_laku/keseimbangan_kelas.csv`):
+
+| Produk | Laku | Preorder | % preorder |
+|---|---|---|---|
+| Banana Strudel | 116 | 7 | 5,7% |
+| Banana Nugget | 41 | 82 | 66,7% |
+| Banana Cake | 39 | 84 | 68,3% |
+| Semua produk | 196 | 173 | 46,9% |
+
+Gabungan terlihat seimbang, tetapi per produk sangat tidak seimbang. Penanganannya: **class weight `balanced`** diuji sebagai
+pilihan di setiap model, dan **ambang peluang** (0,3–0,7) dipilih lewat validasi, bukan selalu 0,5. Metrik utama **F1 makro**
+(rata-rata F1 kedua kelas), agar kelas yang lebih sedikit ikut dinilai sama berat; akurasi saja menyesatkan pada data seperti ini.
+
+**Pembagian data** sama dengan model regresi: validasi bergulir Agustus dan September untuk memilih model, class weight,
+hyperparameter, dan ambang; **uji Oktober** sekali untuk laporan; model deploy dilatih ulang Juni–Oktober.
+
+**Pengaruh teknik peningkatan kinerja** (F1 makro validasi terbaik, `efek_class_weight_dan_ambang.csv`):
+
+| Model | Tanpa class weight | Class weight balanced | Ambang 0,5 | Ambang terpilih |
+|---|---|---|---|---|
+| Logistic Regression | 0,796 | **0,808** | 0,779 | **0,808** (0,6) |
+| Random Forest | 0,797 | 0,797 | 0,797 | 0,797 (0,5) |
+| LightGBM | 0,748 | 0,761 | 0,719 | 0,761 (0,6) |
+
+**Perbandingan model** (`hasil/klasifikasi_laku/perbandingan_model.csv`; dipilih berdasarkan validasi, Oktober tidak dipakai untuk memilih):
+
+| Model | F1 makro validasi | F1 makro uji Okt | F1 laku | F1 preorder | Recall preorder | Akurasi |
+|---|---|---|---|---|---|---|
+| **Logistic Regression** (C 0,1, balanced, ambang 0,6) — **terpilih** | **0,808** | 0,712 | 0,676 | 0,747 | 0,919 | 0,716 |
+| Random Forest (kedalaman 3, min daun 5) | 0,797 | 0,726 | 0,703 | 0,750 | 0,892 | 0,728 |
+| LightGBM (4 daun, min 20, balanced, ambang 0,6) | 0,761 | 0,713 | 0,685 | 0,742 | 0,892 | 0,716 |
+| Baseline: laku bila rata-rata 7 hari ≥ 0,5 | 0,732 | 0,730 | 0,784 | 0,677 | 0,595 | 0,741 |
+| Baseline: laku bila minggu lalu laku | 0,706 | 0,663 | 0,697 | 0,630 | 0,622 | 0,667 |
+| Baseline: laku bila kemarin laku | 0,679 | 0,663 | 0,697 | 0,630 | 0,622 | 0,667 |
+
+Classification report uji Oktober (Logistic Regression, 81 baris): preorder precision 0,630, recall 0,919, F1 0,747 (37 hari);
+laku precision 0,889, recall 0,545, F1 0,676 (44 hari). Confusion matrix: dari 37 hari preorder, 34 tertebak; dari 44 hari laku,
+24 tertebak dan 20 tertebak preorder.
+
+**Catatan jujur.** Pada validasi model ML unggul jelas atas baseline (0,808 vs 0,732), tetapi pada uji Oktober F1 makronya
+setara dengan baseline terbaik (0,712 vs 0,730). Penyebabnya terlihat per produk (`per_produk_oktober.csv`): model banyak belajar
+dari pola produk (Strudel hampir selalu laku, Nugget dan Cake biasanya tidak), sedangkan pada Oktober Banana Cake tiba-tiba laku
+16 dari 27 hari (59%, padahal Juni–September 22–26%). Model menebak Cake preorder sepanjang Oktober, sementara baseline rata-rata
+7 hari lebih cepat mengikuti perubahan. Untuk Nugget (laku 4 dari 27 hari) model tepat 85% hari. Kesalahan model cenderung ke
+arah aman bagi masalah sisa: recall preorder tinggi (0,92), dan salah tebak "preorder" berarti owner menerima pesanan dulu,
+bukan membuat stok yang tidak terjual. Model perlu dilatih ulang saat data November–Desember masuk.
+
+Artefak: `model/klasifikasi_laku.joblib` (model, ambang, daftar fitur) dan `model/metadata_klasifikasi_laku.json`.
+Latih ulang: `.\.venv\Scripts\python pelatihan\latih_klasifikasi_laku.py` (data di `pelatihan/data/`).
+
+**Di layanan API.** `/v1/forecast` menambah dua field opsional di setiap item: `peluang_laku` (0–1) dan `status_laku`
+(`"laku"` atau `"preorder"`). Contoh item: `{"product_id": "…", "predicted_demand": 0.5, "recommended_quantity": 1,
+"predicted_lower": null, "predicted_upper": null, "peluang_laku": 0.22, "status_laku": "preorder"}`. Keduanya `null` bila model
+tidak dapat dimuat, prediksinya gagal, nama produk tidak dikenali, atau `AE_STATUS_LAKU=off`; angka prediksi dan rekomendasi
+tidak berubah. Field ini **di luar Kontrak API v1.4**: back-end perlu memastikan validasi respons (Joi) tidak menolak field yang
+tidak dikenal, atau set `AE_STATUS_LAKU=off` sampai siap.
 
 ## 7. Aturan rekomendasi jumlah produksi (`rule-round-v1`)
 
@@ -383,7 +449,7 @@ Format error: `{"error": {"code": "...", "message": "..."}}`.
 | Method | Path | Fungsi | Versi |
 |---|---|---|---|
 | GET | `/health` | Cek hidup dan model aktif | - |
-| POST | `/v1/forecast` | Prediksi dan rekomendasi per produk | `lightgbm-v1` (cadangan `baseline-mean7-v0`), `rule-round-v1` |
+| POST | `/v1/forecast` | Prediksi dan rekomendasi per produk, plus peluang laku (bagian 6.1) | `lightgbm-v1` (cadangan `baseline-mean7-v0`), `rule-round-v1`, `klasifikasi-laku-v1` |
 | POST | `/v1/explanations` | Penjelasan rekomendasi | Gemini |
 | POST | `/v1/assistant/chat` | AI Assistant: RAG + intent + guardrails | `asisten-v2` |
 
@@ -440,7 +506,7 @@ Contoh disimpan di `app/contoh_swagger.py` dan `app/contoh/*.json`. Jangan biark
 isian yang tidak sesuai skema ditolak dengan 422 `INVALID_INPUT`.
 
 **Variabel lingkungan:** `AE_API_KEY` (wajib), `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_TIMEOUT_S`
-(default 15), `AE_MODEL` (`lightgbm` atau `baseline`), `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`), `GEMINI_EMBED_TIMEOUT_S`
+(default 15), `AE_MODEL` (`lightgbm` atau `baseline`), `AE_STATUS_LAKU` (`on` atau `off`, bagian 6.1), `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`), `GEMINI_EMBED_TIMEOUT_S`
 (default 5). Rahasia hanya di `.env` lokal atau Environment Variables di Render, tidak pernah di kode atau commit.
 
 **Melatih ulang model** (dari folder utama repo, setelah `bananettes_sales_daily_clean.csv` ditaruh di `pelatihan/data/`):
@@ -450,6 +516,7 @@ isian yang tidak sesuai skema ditolak dengan 422 `INVALID_INPUT`.
 .\.venv\Scripts\python pelatihan\analisis_aturan.py  # perbandingan aturan rekomendasi
 .\.venv\Scripts\python pelatihan\efek_tuning.py      # pengaruh tuning
 .\.venv\Scripts\python pelatihan\metrik_uji.py       # MAE, RMSE, WAPE uji Oktober
+.\.venv\Scripts\python pelatihan\latih_klasifikasi_laku.py  # model tambahan; menulis model\klasifikasi_laku.joblib
 ```
 
 Hasil perbandingan ditulis ke `hasil/`. Dengan data yang sama, angka yang keluar sama dengan tabel di bagian 6 dan 7.

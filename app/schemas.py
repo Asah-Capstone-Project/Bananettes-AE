@@ -86,6 +86,11 @@ class ForecastItem(BaseModel):
     recommended_quantity: int
     predicted_lower: Optional[float] = None
     predicted_upper: Optional[float] = None
+    # Model tambahan klasifikasi-laku-v1 (opsional; null bila model tidak tersedia atau produk tidak dikenali)
+    peluang_laku: Optional[float] = Field(default=None, ge=0, le=1,
+                                          description="Peluang produk terjual minimal 1 pcs pada target_date (0–1)")
+    status_laku: Optional[Literal["laku", "preorder"]] = Field(
+        default=None, description="laku = siapkan stok sesuai rekomendasi; preorder = sebaiknya buka pre-order")
 
 
 class ForecastResponse(BaseModel):
