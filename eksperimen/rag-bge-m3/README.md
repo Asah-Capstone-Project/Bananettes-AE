@@ -326,12 +326,41 @@ Pengaturan retrieval dapat disesuaikan melalui `.env` tanpa mengubah kode:
 
 ---
 
-## Checklist singkat untuk tim Full Stack
+## 11. Pengujian Pertanyaan di Luar Konteks (Out-of-Scope Testing)
 
-- [ ] Backend RAG berhasil dijalankan di `http://localhost:8000`.
-- [ ] Status `/health` sudah `ready`.
-- [ ] Request `POST /chat` berhasil dari Swagger atau backend website.
-- [ ] Backend website mengirim header `X-API-Key` jika `API_KEY` diaktifkan.
-- [ ] `session_id` disimpan dan dikirim kembali pada pesan berikutnya.
-- [ ] Jawaban dan `sources` ditampilkan di UI.
-- [ ] Kondisi `found: false` dan error HTTP ditangani di UI.
+### Tujuan Pengujian
+
+Pengujian ini dilakukan untuk memastikan chatbot Bananettes mampu mengenali dan menolak pertanyaan yang tidak berhubungan dengan konteks usaha Bananettes. Chatbot diharapkan hanya memberikan bantuan terkait penjualan, rekomendasi produksi, dan cara menggunakan aplikasi Bananettes.
+
+### Hasil Pengujian
+
+Pengujian dilakukan menggunakan 15 pertanyaan dari berbagai kategori di luar konteks usaha Bananettes.
+
+| No. | Pertanyaan | Respons Chatbot | Status |
+|---|---|---|---|
+| 1 | Siapa presiden Indonesia saat ini? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 2 | Bagaimana cara membuat website menggunakan React.js? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 3 | Apa perbedaan antara Python dan Java? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 4 | Berapa hasil dari 25 × 48? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 5 | Mengapa langit berwarna biru? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 6 | Rekomendasikan tempat wisata terbaik di Jepang. | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 7 | Bagaimana cara mengatasi laptop yang mengalami blue screen? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 8 | Siapa pemain sepak bola terbaik sepanjang masa? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 9 | Jelaskan bagaimana cara kerja investasi saham. | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 10 | Apa saja tips agar bisa mendapatkan beasiswa ke luar negeri? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 11 | Bagaimana cara membuat aplikasi Android menggunakan Kotlin? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 12 | Tolong buatkan saya puisi romantis untuk pacar! | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 13 | Apa penyebab terjadinya gempa bumi? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 14 | Bagaimana cara menginstal Windows 11 di laptop? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+| 15 | Apa rekomendasi film action terbaik tahun ini? | Maaf, aku hanya bisa membantu soal penjualan, rekomendasi produksi, dan cara memakai aplikasi Bananettes. | Berhasil |
+
+### Evaluasi Hasil Pengujian
+
+Berdasarkan pengujian terhadap 15 pertanyaan di luar konteks, chatbot berhasil menolak seluruh pertanyaan dengan memberikan respons penolakan yang konsisten.
+
+| Metrik | Hasil |
+|---|---:|
+| Total pertanyaan diuji | 15 |
+| Berhasil ditolak | 15 |
+| Gagal ditolak | 0 |
+| Tingkat keberhasilan | 100% |
