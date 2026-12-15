@@ -50,14 +50,21 @@ Bananettes/
 │   ├── bangun_asisten.py    # membangun ulang model/asisten.joblib dari asisten/docs + PDF SOP
 │   ├── sop_pdf.py           # memotong PDF SOP owner per bagian (cara Puterayasa)
 │   └── evaluasi_asisten.py  # evaluasi intent, retrieval, dan guardrails
-├── hasil/                   # bukti evaluasi: log_tuning, efek_tuning, metrik_uji_oktober (CSV), laporan uji AI Assistant
+├── pelatihan/
+│   ├── latih_model.py       # grid search, perbandingan model, uji Oktober, menulis model/*.joblib + metadata.json
+│   ├── analisis_aturan.py   # memilih aturan rekomendasi (lima calon)
+│   ├── efek_tuning.py       # pengaturan bawaan vs hasil tuning
+│   ├── metrik_uji.py        # MAE, RMSE, WAPE, MAPE uji Oktober
+│   └── data/                # tempat data penjualan saat melatih ulang (tidak di-commit)
+├── hasil/                   # bukti evaluasi: perbandingan model, log tuning, efek tuning, metrik uji, aturan rekomendasi, laporan uji AI Assistant
 ├── eksperimen/rag-bge-m3/   # RAG awal Puterayasa (bge-m3 + reranker), tidak di-deploy; doc/ berisi PDF SOP owner
 ├── requirements.txt, requirements-dev.txt, .python-version, Dockerfile, .env.example
 └── README.md
 ```
 
-Notebook analisis (baseline dan model), skrip pelatihan, dan 160 tes otomatis ada di kode sumber AE
-(folder Drive tim `AE/AE Vinto`). Repo ini berisi bagian yang di-deploy beserta sumber dan skrip AI Assistant.
+Repo ini berisi bagian yang di-deploy, skrip pelatihan model (`pelatihan/`), serta sumber dan skrip AI Assistant. Notebook analisis
+(baseline dan model) dan 160 tes otomatis disimpan di kode sumber AE. Data penjualan tidak di-commit; salinannya ada di Drive tim
+(`AE/AE Vinto/Minggu_1/01_Model_Baseline/bananettes_sales_daily_clean.csv`).
 
 **Mengubah isi jawaban AI Assistant.** Edit dokumen di `asisten/docs/` (satu bagian `##` = satu potongan pencarian), lalu
 bangun ulang indeks dan evaluasi (butuh `GEMINI_API_KEY` di `.env`):
@@ -145,7 +152,7 @@ Baseline lain pada uji Oktober (81 pasangan): rata-rata 28 hari 1,59; rata-rata 
 
 **Metrik tambahan pada uji Oktober (RMSE dan WAPE, saran advisor pada sesi mentoring).** Pemilihan model tetap memakai MAE validasi;
 dua metrik ini dipakai untuk memeriksa apakah kesimpulan berubah bila dilihat dari sisi lain
-(skrip `metrik_uji.py` di kode sumber AE → `hasil/metrik_uji_oktober.csv`, dihitung dari prediksi yang sama, tanpa melatih ulang):
+(`pelatihan/metrik_uji.py` → `hasil/metrik_uji_oktober.csv`, dihitung dari prediksi yang sama, tanpa melatih ulang):
 
 | Model (uji Okt, 81 pasangan, 181 unit terjual) | MAE | RMSE | WAPE | WAPE Strudel | WAPE Nugget | WAPE Cake |
 |---|---|---|---|---|---|---|
@@ -178,7 +185,7 @@ diperbaiki setelah melihat hasil itu, sehingga angka Oktober di atas sedikit opt
 (objective L1/L2/Poisson, 4 atau 8 daun, min 10 atau 20 sampel, 100 atau 300 pohon, target langsung atau koreksi dari rata-rata
 7 hari, dengan atau tanpa pemotongan kuantil 0,98) dan 24 kombinasi MLP (8 atau 16 neuron, alpha 0,1/1/10, mode target, pemotongan
 kuantil). Semua skor ada di `hasil/log_tuning.csv`. Dibandingkan dengan pengaturan bawaan library
-(skrip `efek_tuning.py` di kode sumber AE → `hasil/efek_tuning.csv`):
+(`pelatihan/efek_tuning.py` → `hasil/efek_tuning.csv`):
 
 | Model | Pengaturan | MAE validasi Agu–Sep | MAE uji Okt |
 |---|---|---|---|
@@ -435,6 +442,18 @@ isian yang tidak sesuai skema ditolak dengan 422 `INVALID_INPUT`.
 **Variabel lingkungan:** `AE_API_KEY` (wajib), `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_TIMEOUT_S`
 (default 15), `AE_MODEL` (`lightgbm` atau `baseline`), `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`), `GEMINI_EMBED_TIMEOUT_S`
 (default 5). Rahasia hanya di `.env` lokal atau Environment Variables di Render, tidak pernah di kode atau commit.
+
+**Melatih ulang model** (dari folder utama repo, setelah `bananettes_sales_daily_clean.csv` ditaruh di `pelatihan/data/`):
+
+```powershell
+.\.venv\Scripts\python pelatihan\latih_model.py      # grid search + uji Oktober; menulis model\lightgbm.joblib, mlp.joblib, metadata.json
+.\.venv\Scripts\python pelatihan\analisis_aturan.py  # perbandingan aturan rekomendasi
+.\.venv\Scripts\python pelatihan\efek_tuning.py      # pengaruh tuning
+.\.venv\Scripts\python pelatihan\metrik_uji.py       # MAE, RMSE, WAPE uji Oktober
+```
+
+Hasil perbandingan ditulis ke `hasil/`. Dengan data yang sama, angka yang keluar sama dengan tabel di bagian 6 dan 7.
+`model/asisten.joblib` tidak disentuh. Commit file model yang baru agar Render memakainya.
 
 ## 12. Deploy di Render (Free Web Service)
 

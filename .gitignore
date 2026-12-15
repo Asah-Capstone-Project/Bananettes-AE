@@ -4,3 +4,8 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Data penjualan dan turunannya tidak di-commit
+pelatihan/data/
+hasil/prediksi_oktober.csv
+hasil/ringkasan.json

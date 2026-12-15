@@ -1,0 +1,88 @@
+{
+  "aturan_terpilih": "A2 bulat terdekat (round)",
+  "dasar": "sisa + kurang terendah pada validasi Agustus–September",
+  "validasi": {
+    "A2 bulat terdekat (round)": {
+      "total sisa": 59.0,
+      "total kurang": 115.0,
+      "sisa + kurang": 174.0,
+      "hari terpenuhi (%)": 68.79,
+      "total dibuat": 221.0,
+      "total terjual": 277.0
+    },
+    "A3 bulat ke bawah (floor)": {
+      "total sisa": 49.0,
+      "total kurang": 127.0,
+      "sisa + kurang": 176.0,
+      "hari terpenuhi (%)": 66.67,
+      "total dibuat": 199.0,
+      "total terjual": 277.0
+    },
+    "A1 bulat ke atas (ceil)": {
+      "total sisa": 143.0,
+      "total kurang": 80.0,
+      "sisa + kurang": 223.0,
+      "hari terpenuhi (%)": 77.3,
+      "total dibuat": 340.0,
+      "total terjual": 277.0
+    },
+    "A5 +1 cadangan, bulat terdekat": {
+      "total sisa": 156.0,
+      "total kurang": 71.0,
+      "sisa + kurang": 227.0,
+      "hari terpenuhi (%)": 79.43,
+      "total dibuat": 362.0,
+      "total terjual": 277.0
+    },
+    "A4 +10% lalu ke atas": {
+      "total sisa": 160.0,
+      "total kurang": 70.0,
+      "sisa + kurang": 230.0,
+      "hari terpenuhi (%)": 80.14,
+      "total dibuat": 367.0,
+      "total terjual": 277.0
+    }
+  },
+  "uji_oktober": {
+    "A2 bulat terdekat (round)": {
+      "total sisa": 48.0,
+      "total kurang": 75.0,
+      "sisa + kurang": 123.0,
+      "hari terpenuhi (%)": 62.96,
+      "total dibuat": 154.0,
+      "total terjual": 181.0
+    },
+    "A3 bulat ke bawah (floor)": {
+      "total sisa": 32.0,
+      "total kurang": 91.0,
+      "sisa + kurang": 123.0,
+      "hari terpenuhi (%)": 58.02,
+      "total dibuat": 122.0,
+      "total terjual": 181.0
+    },
+    "A1 bulat ke atas (ceil)": {
+      "total sisa": 79.0,
+      "total kurang": 57.0,
+      "sisa + kurang": 136.0,
+      "hari terpenuhi (%)": 71.6,
+      "total dibuat": 203.0,
+      "total terjual": 181.0
+    },
+    "A5 +1 cadangan, bulat terdekat": {
+      "total sisa": 99.0,
+      "total kurang": 45.0,
+      "sisa + kurang": 144.0,
+      "hari terpenuhi (%)": 77.78,
+      "total dibuat": 235.0,
+      "total terjual": 181.0
+    },
+    "A4 +10% lalu ke atas": {
+      "total sisa": 91.0,
+      "total kurang": 50.0,
+      "sisa + kurang": 141.0,
+      "hari terpenuhi (%)": 74.07,
+      "total dibuat": 222.0,
+      "total terjual": 181.0
+    }
+  }
+}
