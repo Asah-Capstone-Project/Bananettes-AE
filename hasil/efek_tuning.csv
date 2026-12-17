@@ -1,5 +1,5 @@
 pengaturan,MAE validasi Agu–Sep,MAE uji Okt
-LightGBM bawaan,1.941,1.725
-LightGBM tuning,1.277,1.532
-MLP bawaan,2.569,2.046
-MLP tuning,1.481,1.641
+LightGBM bawaan,1.924,1.724
+LightGBM tuning,1.277,1.447
+MLP bawaan,2.473,2.142
+MLP tuning,1.481,1.588

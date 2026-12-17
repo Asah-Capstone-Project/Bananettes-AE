@@ -1,0 +1,163 @@
+{
+  "data": "bananettes_sales_feature_engineered.csv",
+  "hasil": [
+    {
+      "skenario": "A. Tanpa event (lightgbm-v1)",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.532333311287138,
+      "MAE Okt hari event": 1.4404254267986916,
+      "MAE Okt hari biasa": 1.5710313679138528,
+      "MAE Strudel": 2.722862738457862,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5443780231597484,
+      "dipakai pohon (split)": {},
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    },
+    {
+      "skenario": "B. + event Bali besar",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.532333311287138,
+      "MAE Okt hari event": 1.4404254267986916,
+      "MAE Okt hari biasa": 1.5710313679138528,
+      "MAE Strudel": 2.722862738457862,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5443780231597484,
+      "dipakai pohon (split)": {
+        "is_bali_event": 0
+      },
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    },
+    {
+      "skenario": "C. + menjelang Galungan/Kuningan",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.532333311287138,
+      "MAE Okt hari event": 1.4404254267986916,
+      "MAE Okt hari biasa": 1.5710313679138528,
+      "MAE Strudel": 2.722862738457862,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5443780231597484,
+      "dipakai pohon (split)": {
+        "is_pre_galungan": 0,
+        "is_pre_kuningan": 0
+      },
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    },
+    {
+      "skenario": "D. + rerainan kecil",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.4519575166218464,
+      "MAE Okt hari event": 1.2591888530949646,
+      "MAE Okt hari biasa": 1.5331232696857966,
+      "MAE Strudel": 2.4822525001085975,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5438608775131373,
+      "dipakai pohon (split)": {
+        "is_bali_minor_event": 22
+      },
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    },
+    {
+      "skenario": "E. + is_event (lightgbm-v2)",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.4465390953665365,
+      "MAE Okt hari event": 1.2356800376642092,
+      "MAE Okt hari biasa": 1.535321856504358,
+      "MAE Strudel": 2.461771094734297,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5480870191215077,
+      "dipakai pohon (split)": {
+        "is_event": 27
+      },
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    },
+    {
+      "skenario": "F. + semua fitur event Bali",
+      "MAE validasi Agu-Sep": 1.2771966132756176,
+      "MAE uji Oktober": 1.4519575166218464,
+      "MAE Okt hari event": 1.2591888530949646,
+      "MAE Okt hari biasa": 1.5331232696857966,
+      "MAE Strudel": 2.4822525001085975,
+      "MAE Nugget": 0.32975917224380413,
+      "MAE Cake": 1.5438608775131373,
+      "dipakai pohon (split)": {
+        "is_bali_event": 0,
+        "is_pre_galungan": 0,
+        "is_pre_kuningan": 0,
+        "is_bali_minor_event": 22
+      },
+      "pengaturan": {
+        "jenis": "LightGBM",
+        "param": {
+          "objective": "regression_l1",
+          "num_leaves": 8,
+          "min_child_samples": 20,
+          "n_estimators": 100,
+          "learning_rate": 0.03
+        },
+        "mode_target": "langsung",
+        "batas_kuantil": null,
+        "jumlah_seed": 1
+      }
+    }
+  ]
+}

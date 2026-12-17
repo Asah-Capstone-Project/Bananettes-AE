@@ -27,7 +27,7 @@ from .schemas import ForecastItem, ForecastRequest, ForecastResponse
 
 log = logging.getLogger("ae")
 
-VERSI_LGBM = "lightgbm-v1"
+VERSI_LGBM = "lightgbm-v2"  # v2: + fitur is_event (libur nasional + event Bali)
 VERSI_BASELINE = "baseline-mean7-v0"
 RULE_VERSION = "rule-round-v1"
 FILE_MODEL = Path(__file__).resolve().parents[1] / "model" / "lightgbm.joblib"

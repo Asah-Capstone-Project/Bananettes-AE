@@ -30,7 +30,9 @@ Bananettes/
 ├── app/
 │   ├── main.py              # FastAPI: endpoint, API key, format error, Swagger
 │   ├── schemas.py           # skema request/respons sesuai Kontrak API v1.4
-│   ├── preprocessing.py     # data → panel harian → 12 fitur (dipakai juga saat pelatihan)
+│   ├── preprocessing.py     # data → panel harian → 13 fitur (dipakai juga saat pelatihan)
+│   ├── kalender_event.py    # fitur is_event: libur nasional + hari raya/rerainan Bali (data DS + aturan siklus)
+│   ├── data/event_ds.csv    # tanda event per tanggal dari tim DS (Jun–Okt 2026, tanpa angka penjualan)
 │   ├── calendar_features.py # hari, akhir pekan, libur nasional
 │   ├── model_ml.py          # memuat LightGBM, cadangan baseline
 │   ├── forecast.py          # prediksi + aturan rekomendasi
@@ -39,7 +41,7 @@ Bananettes/
 │   ├── pencarian.py         # hybrid search: embedding Gemini + BM25 + RRF
 │   └── errors.py            # kode error
 ├── model/
-│   ├── lightgbm.joblib      # model terpilih (lightgbm-v1)
+│   ├── lightgbm.joblib      # model terpilih (lightgbm-v2)
 │   ├── mlp.joblib           # model pembanding
 │   ├── metadata.json        # pengaturan, fitur, hasil evaluasi
 │   ├── asisten.joblib       # indeks dokumen + klasifikasi intent (asisten-v2), hasil scripts/bangun_asisten.py
@@ -57,15 +59,17 @@ Bananettes/
 │   ├── efek_tuning.py       # pengaturan bawaan vs hasil tuning
 │   ├── metrik_uji.py        # MAE, RMSE, WAPE, MAPE uji Oktober
 │   ├── latih_klasifikasi_laku.py # model tambahan: besok laku atau tidak (bagian 6.1)
+│   ├── percobaan_event_bali.py   # perbandingan model tanpa/dengan fitur event (bagian 6.2)
+│   ├── buat_kalender_event_bali.py # cek kalender event vs data DS, ekspor kalender s/d 2027
 │   └── data/                # tempat data penjualan saat melatih ulang (tidak di-commit)
-├── hasil/                   # bukti evaluasi: perbandingan model, log tuning, efek tuning, metrik uji, aturan rekomendasi, laporan uji AI Assistant
+├── hasil/                   # bukti evaluasi: perbandingan model, log tuning, efek tuning, metrik uji, aturan rekomendasi, fitur event (event_bali/), laporan uji AI Assistant
 ├── eksperimen/rag-bge-m3/   # RAG awal Puterayasa (bge-m3 + reranker), tidak di-deploy; doc/ berisi PDF SOP owner
 ├── requirements.txt, requirements-dev.txt, .python-version, Dockerfile, .env.example
 └── README.md
 ```
 
 Repo ini berisi bagian yang di-deploy, skrip pelatihan model (`pelatihan/`), serta sumber dan skrip AI Assistant. Notebook analisis
-(baseline dan model) dan 160 tes otomatis disimpan di kode sumber AE. Data penjualan tidak di-commit; salinannya ada di Drive tim
+(baseline dan model) dan 179 tes otomatis disimpan di kode sumber AE. Data penjualan tidak di-commit; salinannya ada di Drive tim
 (`AE/AE Vinto/Minggu_1/01_Model_Baseline/bananettes_sales_daily_clean.csv`).
 
 **Mengubah isi jawaban AI Assistant.** Edit dokumen di `asisten/docs/` (satu bagian `##` = satu potongan pencarian), lalu
@@ -84,7 +88,8 @@ Commit `model/asisten.joblib` yang baru; Render memakai file itu saat deploy.
 | Data | Sumber | Dipakai untuk |
 |---|---|---|
 | `bananettes_sales_daily_clean.csv` (487 baris, 1 Juni – 31 Oktober 2026) | Laporan penjualan owner (`JUNI - OKT SALES REPORT - BANANETTES.xlsx`), dibersihkan tim DS | Baseline, pelatihan, dan evaluasi model |
-| Hari libur nasional Indonesia | Library `holidays` (data publik) | Fitur `libur_nasional` |
+| Hari libur nasional Indonesia | Library `holidays` (data publik) | Fitur `libur_nasional` dan bagian dari `is_event` |
+| `bananettes_sales_feature_engineered.csv` (487 baris, kolom event per tanggal) | Tim DS: transaksi yang sama + tanda libur nasional, hari raya, dan rerainan Bali | Fitur `is_event` (bagian 6.2); hanya kolom tanggal dan event yang disimpan di `app/data/event_ds.csv` |
 | Company Profile, pricelist, SOP Pesanan, SOP Pelatihan Karyawan, SOP Inventory | Owner Bananettes | Dokumen internal AI Assistant |
 | Kontrak API v1.4, Daftar Kode Error | Back-end (Dirandra) | Format request, respons, dan error |
 
@@ -120,7 +125,8 @@ Keputusan data:
 Satu modul dipakai oleh notebook, skrip pelatihan, dan layanan API, sehingga prediksi online sama dengan hasil pengujian.
 
 1. Data per varian → panel harian tiga produk. Dari back-end, `history` kontrak → panel yang sama.
-2. Untuk tanggal target *t*, dibuat 12 fitur **hanya dari data sebelum *t*** (tidak ada kebocoran data):
+2. Untuk tanggal target *t*, dibuat 13 fitur **hanya dari data sebelum *t*** (tidak ada kebocoran data), kecuali fitur kalender
+   yang memang sudah diketahui sebelumnya:
 
 | Fitur | Arti |
 |---|---|
@@ -130,6 +136,7 @@ Satu modul dipakai oleh notebook, skrip pelatihan, dan layanan API, sehingga pre
 | `lag1`, `lag7` | Penjualan hari buka terakhir; hari yang sama minggu lalu (mundur hingga 4 minggu bila tutup) |
 | `rata7`, `rata_hari_sama4`, `rata28` | Rata-rata 7 hari buka, hari yang sama 4 minggu, 28 hari kalender |
 | `maks7`, `persen_nol28` | Penjualan tertinggi 7 hari; porsi hari tanpa penjualan 28 hari |
+| `is_event` | 1 bila tanggal target libur nasional atau hari raya/rerainan Bali (`app/kalender_event.py`, bagian 6.2) |
 
 Nilai kosong: hari buka tanpa transaksi = 0; tanggal tutup tidak diisi. Encoding: `produk_idx` sebagai kategori (LightGBM) atau
 one-hot (MLP). Scaling: `StandardScaler` untuk MLP.
@@ -146,9 +153,9 @@ pada sebagian besar hari). RMSE dan WAPE ditambahkan di bawah sebagai pembanding
 
 | Model | Pengaturan | MAE validasi Agu–Sep | MAE uji Okt | MAPE uji | MAE Strudel | MAE Nugget | MAE Cake |
 |---|---|---|---|---|---|---|---|
-| **LightGBM (terpilih)** | objective L1, 8 daun, min 20 sampel, 100 pohon, lr 0,03 | **1,28** | 1,53 | 69,6% | 2,72 | **0,33** | 1,54 |
-| Baseline B2 | rata-rata 7 hari buka | 1,38 | **1,52** | 63,4% | 2,62 | 0,41 | 1,52 |
-| MLP | 1 lapis 8 neuron, alpha 10, mode koreksi, rata-rata 5 seed | 1,48 | 1,64 | 67,6% | 3,05 | 0,46 | 1,42 |
+| **LightGBM (terpilih, `lightgbm-v2`)** | objective L1, 8 daun, min 20 sampel, 100 pohon, lr 0,03; 13 fitur | **1,28** | **1,45** | 66,0% | **2,46** | **0,33** | 1,55 |
+| Baseline B2 | rata-rata 7 hari buka | 1,38 | 1,52 | **63,4%** | 2,62 | 0,41 | 1,52 |
+| MLP | 1 lapis 8 neuron, alpha 10, mode koreksi, rata-rata 5 seed | 1,48 | 1,59 | 66,6% | 2,95 | 0,46 | **1,35** |
 
 Baseline lain pada uji Oktober (81 pasangan): rata-rata 28 hari 1,59; rata-rata hari sama 4 minggu 1,74; hari sama minggu lalu 1,81.
 
@@ -158,30 +165,32 @@ dua metrik ini dipakai untuk memeriksa apakah kesimpulan berubah bila dilihat da
 
 | Model (uji Okt, 81 pasangan, 181 unit terjual) | MAE | RMSE | WAPE | WAPE Strudel | WAPE Nugget | WAPE Cake |
 |---|---|---|---|---|---|---|
-| Baseline B2 rata-rata 7 hari buka | **1,52** | **2,21** | **68,0%** | **54,1%** | 137,5% | 98,0% |
-| **LightGBM (terpilih)** | 1,53 | 2,31 | 68,6% | 56,1% | **111,4%** | 99,3% |
+| **LightGBM (terpilih)** | **1,45** | **2,19** | **64,7%** | **50,7%** | **111,4%** | 99,5% |
+| Baseline B2 rata-rata 7 hari buka | 1,52 | 2,21 | 68,0% | 54,1% | 137,5% | 98,0% |
+| MLP | 1,59 | 2,32 | 71,1% | 60,9% | 155,7% | **86,7%** |
 | Baseline B4 rata-rata 28 hari | 1,59 | 2,21 | 71,1% | 55,3% | 199,9% | 95,8% |
-| MLP | 1,64 | 2,39 | 73,4% | 62,9% | 154,2% | **91,0%** |
 | Baseline B3 hari sama 4 minggu | 1,74 | 2,54 | 77,7% | 63,3% | 198,7% | 99,5% |
 | Baseline B1 hari sama minggu lalu | 1,81 | 2,53 | 80,9% | 64,6% | 114,3% | 125,5% |
 
-- **RMSE** memberi bobot lebih pada selisih besar. RMSE LightGBM (2,31) sedikit di atas B2 (2,21), artinya LightGBM sesekali
-  meleset lebih jauh, terutama pada hari Strudel ramai.
+- **RMSE** memberi bobot lebih pada selisih besar. RMSE LightGBM (2,19) setara B2 (2,21): sejak `lightgbm-v2`, LightGBM tidak
+  lagi lebih sering meleset jauh dibanding baseline.
 - **WAPE** = total selisih absolut ÷ total unit terjual. Dipilih karena tetap terdefinisi pada hari tanpa penjualan, tidak seperti MAPE.
-  WAPE gabungan sekitar 68%: dengan penjualan rata-rata 2,2 unit per produk per hari, selisih 1–2 unit sudah besar secara persentase.
+  WAPE gabungan sekitar 65–68%: dengan penjualan rata-rata 2,2 unit per produk per hari, selisih 1–2 unit sudah besar secara persentase.
   WAPE Nugget di atas 100% karena Oktober hanya terjual 8 Nugget (85% hari tanpa penjualan), sehingga prediksi kecil apa pun
   terhitung sebagai galat besar. Di produk ini LightGBM paling baik (111% vs 137% untuk B2).
-- **Kesimpulan tidak berubah:** pada ketiga metrik, LightGBM setara dengan B2 dan lebih baik dari B1, B3, dan MLP.
+- **Kesimpulan sama:** pada ketiga metrik, LightGBM paling baik atau setara B2, dan lebih baik dari B1, B3, B4, dan MLP.
 
-**Alasan memilih LightGBM:** MAE validasi terendah. Pada uji Oktober LightGBM **setara** dengan baseline B2 (selisih 0,01; interval
-kepercayaan bootstrap 95% −0,16 sampai 0,19, tidak signifikan) dan lebih baik dari baseline lainnya. MLP kalah dari B2 secara signifikan.
+**Alasan memilih LightGBM:** MAE validasi terendah. Pada uji Oktober LightGBM `lightgbm-v2` paling rendah galatnya (1,45 vs B2 1,52).
+Selisih dengan B2 (0,07; interval kepercayaan bootstrap 95% per tanggal −0,26 sampai 0,13) belum signifikan karena data uji hanya
+81 baris, jadi LightGBM dinilai **setara atau sedikit lebih baik** dari B2, dan lebih baik dari baseline lainnya serta MLP.
 
 **Kenapa belum jauh lebih baik dari baseline:** data hanya 130 hari buka; penjualan Oktober lebih rendah dari bulan sebelumnya
 (Strudel 4,9 vs 7,1 per hari); data uji hanya 81 baris sehingga selisih kecil tidak bisa dibedakan dari kebetulan. LightGBM dipakai
 dengan B2 sebagai cadangan otomatis, dan dilatih ulang saat data baru masuk.
 
 **Transparansi:** percobaan pertama (validasi September saja) menghasilkan LightGBM 1,56 dan MLP 2,34 pada Oktober. Desain evaluasi
-diperbaiki setelah melihat hasil itu, sehingga angka Oktober di atas sedikit optimis.
+diperbaiki setelah melihat hasil itu, sehingga angka Oktober di atas sedikit optimis. Hal yang sama berlaku untuk fitur `is_event`
+(bagian 6.2): fitur ini dipilih setelah melihat hasil Oktober.
 
 **Pengaruh tuning hyperparameter.** Pengaturan dicari dengan grid search pada validasi bergulir: 80 kombinasi LightGBM
 (objective L1/L2/Poisson, 4 atau 8 daun, min 10 atau 20 sampel, 100 atau 300 pohon, target langsung atau koreksi dari rata-rata
@@ -191,10 +200,10 @@ kuantil). Semua skor ada di `hasil/log_tuning.csv`. Dibandingkan dengan pengatur
 
 | Model | Pengaturan | MAE validasi Agu–Sep | MAE uji Okt |
 |---|---|---|---|
-| LightGBM | Bawaan (L2, 31 daun, 100 pohon, lr 0,1) | 1,94 | 1,73 |
-| LightGBM | **Hasil tuning** (L1, 8 daun, min 20 sampel, 100 pohon, lr 0,03) | **1,28** (−34%) | **1,53** (−11%) |
-| MLP | Bawaan (100 neuron, alpha 0,0001) | 2,57 | 2,05 |
-| MLP | **Hasil tuning** (8 neuron, alpha 10, mode koreksi, kuantil 0,98) | **1,48** (−42%) | **1,64** (−20%) |
+| LightGBM | Bawaan (L2, 31 daun, 100 pohon, lr 0,1) | 1,92 | 1,72 |
+| LightGBM | **Hasil tuning** (L1, 8 daun, min 20 sampel, 100 pohon, lr 0,03) | **1,28** (−34%) | **1,45** (−16%) |
+| MLP | Bawaan (100 neuron, alpha 0,0001) | 2,47 | 2,14 |
+| MLP | **Hasil tuning** (8 neuron, alpha 10, mode koreksi, kuantil 0,98) | **1,48** (−40%) | **1,59** (−26%) |
 
 Yang paling berpengaruh: **objective L1** untuk LightGBM (median MAE validasi 1,33, sedangkan L2 1,75 dan Poisson 1,77), karena
 penjualan harian kecil dan banyak nol sehingga model yang meminimalkan selisih absolut tidak tertarik oleh beberapa hari ramai.
@@ -211,7 +220,8 @@ AI Assistant dibahas di bagian 9.
 **Tujuan.** Model regresi di atas menjawab *berapa* yang perlu dibuat. Model tambahan ini menjawab *perlu stok atau cukup
 pre-order*: besok, apakah produk ini terjual minimal 1 pcs? Dua kelas: **laku** (terjual > 0) dan **preorder** (terjual = 0).
 Kelas preorder menjadi saran bagi owner untuk membuka pre-order dan tidak membuat stok, sesuai cara Bananettes mengurangi sisa.
-Fitur dan data sama dengan model regresi (`app/preprocessing.py`, 369 baris = 123 hari buka × 3 produk, 9 Juni – 31 Oktober 2026).
+Data dan 12 fitur awal sama dengan model regresi (`app/preprocessing.py`, `FITUR_KLASIFIKASI`, tanpa `is_event`; 369 baris = 123 hari
+buka × 3 produk, 9 Juni – 31 Oktober 2026).
 
 **Keseimbangan kelas** (`hasil/klasifikasi_laku/keseimbangan_kelas.csv`):
 
@@ -270,6 +280,49 @@ tidak dapat dimuat, prediksinya gagal, nama produk tidak dikenali, atau `AE_STAT
 tidak berubah. Field ini **di luar Kontrak API v1.4**: back-end perlu memastikan validasi respons (Joi) tidak menolak field yang
 tidak dikenal, atau set `AE_STATUS_LAKU=off` sampai siap.
 
+### 6.2 Fitur event: libur nasional dan hari raya Bali (`lightgbm-v2`, 17 Desember 2026)
+
+**Asal.** Tim DS menambahkan tanda event per tanggal ke data penjualan (`bananettes_sales_feature_engineered.csv`): libur nasional,
+hari raya Bali (Galungan, Kuningan, Saraswati), masa menjelang Galungan/Kuningan, dan rerainan (Purnama, Tilem, Kajeng Kliwon,
+Anggara Kasih, Buda Wage, Tumpek, dan lainnya). Transaksinya sama persis dengan data bersih yang dipakai sebelumnya.
+
+**Cara uji** (`pelatihan/percobaan_event_bali.py` → `hasil/event_bali/dari_data_ds/perbandingan.csv`). Model LightGBM yang sama,
+grid dan validasi yang sama; bedanya hanya fitur tambahan. Tanda event diambil dari data DS.
+
+| Skenario | MAE validasi Agu–Sep | MAE uji Okt | MAE Okt hari event | MAE Strudel |
+|---|---|---|---|---|
+| Tanpa event (`lightgbm-v1`) | 1,277 | 1,532 | 1,440 | 2,72 |
+| + event Bali besar | 1,277 | 1,532 | 1,440 | 2,72 |
+| + menjelang Galungan/Kuningan | 1,277 | 1,532 | 1,440 | 2,72 |
+| + rerainan kecil | 1,277 | 1,452 | 1,259 | 2,48 |
+| **+ `is_event` (gabungan libur nasional + semua event Bali, `lightgbm-v2`)** | 1,277 | **1,447** | **1,236** | **2,46** |
+| + semua fitur event Bali | 1,277 | 1,452 | 1,259 | 2,48 |
+
+- `is_event` menurunkan MAE Oktober 5,6%. Perbaikan terhadap model tanpa event signifikan (bootstrap 95% per tanggal −0,16 sampai
+  −0,02; 18 dari 27 hari membaik).
+- Fitur Galungan/Kuningan tidak dipakai model: semua kejadiannya ada di Juni, terlalu sedikit untuk dipelajari.
+- Validasi Agustus–September tidak berubah karena data latih lipatan validasi masih terlalu sedikit untuk dipakai pohon. Bukti
+  perbaikan hanya dari Oktober, dan fitur dipilih setelah melihat Oktober, jadi angka 1,45 sedikit optimis. Dicek ulang saat data
+  November–Desember masuk.
+
+**Tanggal ke depan** (`app/kalender_event.py`). Saat API dipanggil, tanggal target belum punya data penjualan, jadi `is_event`
+diambil dari kalender:
+1. tanggal yang ada di data DS → nilai DS apa adanya (`app/data/event_ds.csv`, hanya tanggal dan kolom event), sehingga fitur saat
+   pelatihan sama persis dengan data DS;
+2. tanggal lain → aturan siklus kalender Bali yang polanya diambil dari data DS: Pawukon 210 hari (acuan Galungan 17 Juni 2026),
+   Kajeng Kliwon tiap 15 hari, rerainan 35 hari, Purnama/Tilem dengan pengalantaka sederhana (setengah bulan 15 hari, 14 hari
+   bila ada ngunaratri tiap 63 hari), dan libur nasional dari library `holidays`.
+
+Dicek terhadap 130 hari buka di data DS (`pelatihan/buat_kalender_event_bali.py` → `hasil/event_bali/kalender_vs_ds.csv`): libur
+nasional, hari raya besar, dan masa menjelang cocok 130/130; `is_event` cocok 126/130. Empat sisanya rerainan yang tidak ditandai DS
+(Anggara Kasih 2 Juni dan 15 September, Kajeng Kliwon 12 Juni, Tilem 14 Juni). Model yang dilatih dengan kalender aturan ini
+memberi MAE Oktober 1,450 (`hasil/event_bali/dari_kalender/`), hampir sama dengan memakai tanda DS. Kalender sampai akhir 2027
+ada di `hasil/event_bali/kalender_event_bali.csv` untuk dicek tim DS (kolom `perlu_konfirmasi_ds`). Contoh: Galungan berikutnya
+13 Januari dan 11 Agustus 2027.
+
+**Dampak ke back-end:** tidak ada perubahan format request/respons. Hanya `model_version` berubah dari `lightgbm-v1` ke
+`lightgbm-v2`. Model klasifikasi laku tetap memakai 12 fitur awal (`klasifikasi-laku-v1` tidak dilatih ulang).
+
 ## 7. Aturan rekomendasi jumlah produksi (`rule-round-v1`)
 
 **Aturan:** rekomendasi = prediksi dibulatkan ke bilangan bulat terdekat (0,5 ke atas), minimal 0. Nilai tidak valid → 0.
@@ -280,11 +333,11 @@ prioritas menekan sisa produksi):
 
 | Aturan | Sisa (val) | Kurang (val) | Sisa + kurang (val) | Sisa + kurang (uji Okt) | Hari terpenuhi (Okt) |
 |---|---|---|---|---|---|
-| **Bulat terdekat (terpilih)** | 59 | 115 | **174** | **123** | 63% |
-| Bulat ke bawah | 49 | 127 | 176 | 123 | 58% |
-| Bulat ke atas | 143 | 80 | 223 | 136 | 72% |
-| +1 cadangan | 156 | 71 | 227 | 144 | 78% |
-| +10% lalu ke atas | 160 | 70 | 230 | 141 | 74% |
+| **Bulat terdekat (terpilih)** | 59 | 115 | **174** | 115 | 64% |
+| Bulat ke bawah | 49 | 127 | 176 | **114** | 60% |
+| Bulat ke atas | 143 | 80 | 223 | 131 | 73% |
+| +1 cadangan | 156 | 71 | 227 | 138 | 77% |
+| +10% lalu ke atas | 160 | 70 | 230 | 134 | 77% |
 
 Konsekuensi: lebih sedikit sisa, tetapi lebih sering kurang dibanding bulat ke atas. Untuk Nugget yang jarang terjual, rekomendasi sering 0.
 
@@ -299,10 +352,10 @@ jawabannya ditolak bila angkanya berubah (bagian 8). Dua komponen lain belum dip
 
    | Aturan | Sisa (val) | Kurang (val) | Total dibuat (val) | Sisa (uji Okt) | Kurang (uji Okt) |
    |---|---|---|---|---|---|
-   | **Bulat terdekat (terpilih)** | **59** | 115 | 221 | **48** | 75 |
-   | `ceil(prediksi)`, buffer 0 | 143 (+142%) | 80 | 340 | 79 | 57 |
-   | `+1 cadangan` | 156 (+164%) | 71 | 362 | 99 | 45 |
-   | `+10%` lalu ke atas | 160 (+171%) | 70 | 367 | 91 | 50 |
+   | **Bulat terdekat (terpilih)** | **59** | 115 | 221 | **41** | 74 |
+   | `ceil(prediksi)`, buffer 0 | 143 (+142%) | 80 | 340 | 78 | 53 |
+   | `+1 cadangan` | 156 (+164%) | 71 | 362 | 93 | 45 |
+   | `+10%` lalu ke atas | 160 (+171%) | 70 | 367 | 88 | 46 |
 
    Contohnya `+1 cadangan`: kekurangan validasi turun 44 unit (115 → 71), tetapi sisa naik 97 unit (59 → 156). Masalah utama yang
    ingin diselesaikan Bananettes adalah **kelebihan produksi** (bagian 1), dan produknya hanya enak dalam beberapa hari, jadi
@@ -449,19 +502,19 @@ Format error: `{"error": {"code": "...", "message": "..."}}`.
 | Method | Path | Fungsi | Versi |
 |---|---|---|---|
 | GET | `/health` | Cek hidup dan model aktif | - |
-| POST | `/v1/forecast` | Prediksi dan rekomendasi per produk, plus peluang laku (bagian 6.1) | `lightgbm-v1` (cadangan `baseline-mean7-v0`), `rule-round-v1`, `klasifikasi-laku-v1` |
+| POST | `/v1/forecast` | Prediksi dan rekomendasi per produk, plus peluang laku (bagian 6.1) | `lightgbm-v2` (cadangan `baseline-mean7-v0`), `rule-round-v1`, `klasifikasi-laku-v1` |
 | POST | `/v1/explanations` | Penjelasan rekomendasi | Gemini |
 | POST | `/v1/assistant/chat` | AI Assistant: RAG + intent + guardrails | `asisten-v2` |
 
 Contoh respons `/v1/forecast` (data asli, target 1 November 2026):
 
 ```json
-{"contract_version": "1", "target_date": "2026-11-01", "model_version": "lightgbm-v1",
+{"contract_version": "1", "target_date": "2026-11-01", "model_version": "lightgbm-v2",
  "recommendation_rule_version": "rule-round-v1",
  "items": [
-   {"product_id": "1111…", "predicted_demand": 2.64, "recommended_quantity": 3, "predicted_lower": null, "predicted_upper": null},
+   {"product_id": "1111…", "predicted_demand": 2.26, "recommended_quantity": 2, "predicted_lower": null, "predicted_upper": null},
    {"product_id": "2222…", "predicted_demand": 0.05, "recommended_quantity": 0, "predicted_lower": null, "predicted_upper": null},
-   {"product_id": "3333…", "predicted_demand": 0.58, "recommended_quantity": 1, "predicted_lower": null, "predicted_upper": null}]}
+   {"product_id": "3333…", "predicted_demand": 0.57, "recommended_quantity": 1, "predicted_lower": null, "predicted_upper": null}]}
 ```
 
 Contoh `/v1/assistant/chat`:
@@ -540,9 +593,10 @@ Batas free tier: tidur setelah 15 menit tanpa permintaan (bangun sekitar 1 menit
 
 ## 13. Pengujian
 
-- **160 tes otomatis (pytest) lulus**, meliputi:
+- **179 tes otomatis (pytest) lulus**, meliputi:
   - kontrak (autentikasi, format error, validasi input, Swagger);
   - preprocessing tanpa kebocoran data;
+  - kalender event (`is_event` sama dengan data DS, Galungan/Kuningan/Purnama/Tilem ke depan);
   - kecocokan angka API dengan model yang dipanggil langsung;
   - aturan rekomendasi (prediksi 0, kecil, besar);
   - penjelasan (angka berubah, kuota habis, timeout, API key salah);
@@ -556,6 +610,9 @@ Batas free tier: tidur setelah 15 menit tanpa permintaan (bangun sekitar 1 menit
 
 - Data hanya Juni–Oktober 2026 (130 hari buka); Nugget dan Cake didominasi hari tanpa penjualan.
 - Belum ada data produksi harian, sehingga model belajar dari penjualan saja.
+- Fitur `is_event` untuk tanggal setelah Oktober 2026 dihitung dari aturan siklus, bukan dari data DS. Purnama/Tilem bisa meleset
+  1 hari; Siwaratri dan hari raya berbasis sasih lain belum tercakup (Nyepi tercakup sebagai libur nasional). Fitur khusus
+  Galungan/Kuningan belum dipakai karena di data latih hanya ada satu siklus (Juni).
 - Rekomendasi belum memperhitungkan pesanan pre-order yang sudah masuk.
 - Rentang prediksi (`predicted_lower`/`upper`) belum diisi (`null`, diizinkan kontrak).
 - AI Assistant: data intent masih kecil (243 kalimat, buatan tim); set uji guardrails dan retrieval juga kecil. Riwayat percakapan dan

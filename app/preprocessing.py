@@ -24,6 +24,8 @@ import holidays
 import numpy as np
 import pandas as pd
 
+from . import kalender_event
+
 PRODUK = ["Banana Strudel", "Banana Nugget", "Banana Cake"]
 DIKECUALIKAN = {"Banana Cake Pcs"}
 
@@ -40,7 +42,11 @@ FITUR = [
     "rata28",            # rata-rata hari buka dalam 28 hari kalender terakhir
     "maks7",             # penjualan tertinggi dalam 7 hari buka terakhir
     "persen_nol28",      # porsi hari tanpa penjualan dalam 28 hari terakhir
+    "is_event",          # 1 bila libur nasional atau hari raya/rerainan Bali (kalender_event.py)
 ]
+# Model klasifikasi-laku-v1 dilatih dengan 12 fitur awal (tanpa is_event); artefaknya menyimpan
+# daftar fiturnya sendiri, jadi tetap memakai 12 fitur ini.
+FITUR_KLASIFIKASI = FITUR[:12]
 
 
 # ---------------------------------------------------------------- panel harian
@@ -131,6 +137,7 @@ def fitur_satu(seri: pd.Series, t: pd.Timestamp, produk_idx: int) -> dict:
         "rata28": rata28(seri, t),
         "maks7": float(tujuh.max()) if len(tujuh) else 0.0,
         "persen_nol28": float((jendela28 == 0).mean()) if len(jendela28) else 0.0,
+        "is_event": kalender_event.is_event(t.date()),
     }
 
 

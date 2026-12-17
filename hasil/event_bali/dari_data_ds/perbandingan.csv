@@ -1,0 +1,7 @@
+skenario,MAE validasi Agu-Sep,MAE uji Oktober,MAE Okt hari event,MAE Okt hari biasa,MAE Strudel,MAE Nugget,MAE Cake
+A. Tanpa event (lightgbm-v1),1.2772,1.5323,1.4404,1.571,2.7229,0.3298,1.5444
+B. + event Bali besar,1.2772,1.5323,1.4404,1.571,2.7229,0.3298,1.5444
+C. + menjelang Galungan/Kuningan,1.2772,1.5323,1.4404,1.571,2.7229,0.3298,1.5444
+D. + rerainan kecil,1.2772,1.452,1.2592,1.5331,2.4823,0.3298,1.5439
+E. + is_event (lightgbm-v2),1.2772,1.4465,1.2357,1.5353,2.4618,0.3298,1.5481
+F. + semua fitur event Bali,1.2772,1.452,1.2592,1.5331,2.4823,0.3298,1.5439

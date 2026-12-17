@@ -1,6 +1,6 @@
 ,total sisa,total kurang,sisa + kurang,hari terpenuhi (%),total dibuat,total terjual
-A2 bulat terdekat (round),48.0,75.0,123.0,62.96,154.0,181.0
-A3 bulat ke bawah (floor),32.0,91.0,123.0,58.02,122.0,181.0
-A1 bulat ke atas (ceil),79.0,57.0,136.0,71.6,203.0,181.0
-"A5 +1 cadangan, bulat terdekat",99.0,45.0,144.0,77.78,235.0,181.0
-A4 +10% lalu ke atas,91.0,50.0,141.0,74.07,222.0,181.0
+A2 bulat terdekat (round),41.0,74.0,115.0,64.2,148.0,181.0
+A3 bulat ke bawah (floor),29.0,85.0,114.0,60.49,125.0,181.0
+A1 bulat ke atas (ceil),78.0,53.0,131.0,72.84,206.0,181.0
+"A5 +1 cadangan, bulat terdekat",93.0,45.0,138.0,76.54,229.0,181.0
+A4 +10% lalu ke atas,88.0,46.0,134.0,76.54,223.0,181.0

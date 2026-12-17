@@ -13,7 +13,8 @@
     "rata_hari_sama4",
     "rata28",
     "maks7",
-    "persen_nol28"
+    "persen_nol28",
+    "is_event"
   ],
   "pengaturan": {
     "LightGBM": {
@@ -44,50 +45,60 @@
   },
   "mae_validasi": {
     "LightGBM": 1.2772,
-    "MLP": 1.4815,
+    "MLP": 1.4814,
     "Baseline B2": 1.3823
   },
   "uji_oktober": {
+    "LightGBM": {
+      "Jenis": "Model ML",
+      "MAE validasi Agu–Sep": 1.2772,
+      "MAE gabungan": 1.4465,
+      "RMSE gabungan": 2.1907,
+      "WAPE gabungan (%)": 64.7346,
+      "MAPE gabungan (%)": 65.9792,
+      "MAE Strudel": 2.4618,
+      "MAE Nugget": 0.3298,
+      "MAE Cake": 1.5481
+    },
     "B2 Rata-rata 7 hari buka": {
       "Jenis": "Baseline",
       "MAE validasi Agu–Sep": 1.3823,
       "MAE gabungan": 1.5185,
+      "RMSE gabungan": 2.2106,
+      "WAPE gabungan (%)": 67.9558,
       "MAPE gabungan (%)": 63.4194,
       "MAE Strudel": 2.6243,
       "MAE Nugget": 0.4074,
       "MAE Cake": 1.5238
     },
-    "LightGBM": {
+    "MLP": {
       "Jenis": "Model ML",
-      "MAE validasi Agu–Sep": 1.2772,
-      "MAE gabungan": 1.5323,
-      "MAPE gabungan (%)": 69.5656,
-      "MAE Strudel": 2.7229,
-      "MAE Nugget": 0.3298,
-      "MAE Cake": 1.5444
+      "MAE validasi Agu–Sep": 1.4814,
+      "MAE gabungan": 1.5879,
+      "RMSE gabungan": 2.3231,
+      "WAPE gabungan (%)": 71.0604,
+      "MAPE gabungan (%)": 66.6422,
+      "MAE Strudel": 2.954,
+      "MAE Nugget": 0.4612,
+      "MAE Cake": 1.3484
     },
     "B4 Rata-rata 28 hari": {
       "Jenis": "Baseline",
       "MAE validasi Agu–Sep": null,
       "MAE gabungan": 1.5887,
+      "RMSE gabungan": 2.2137,
+      "WAPE gabungan (%)": 71.0985,
       "MAPE gabungan (%)": 63.6925,
       "MAE Strudel": 2.6837,
       "MAE Nugget": 0.5923,
       "MAE Cake": 1.4902
     },
-    "MLP": {
-      "Jenis": "Model ML",
-      "MAE validasi Agu–Sep": 1.4815,
-      "MAE gabungan": 1.6413,
-      "MAPE gabungan (%)": 67.572,
-      "MAE Strudel": 3.052,
-      "MAE Nugget": 0.4568,
-      "MAE Cake": 1.4152
-    },
     "B3 Rata-rata hari sama 4 minggu": {
       "Jenis": "Baseline",
       "MAE validasi Agu–Sep": null,
       "MAE gabungan": 1.7357,
+      "RMSE gabungan": 2.5389,
+      "WAPE gabungan (%)": 77.6769,
       "MAPE gabungan (%)": 69.5245,
       "MAE Strudel": 3.0705,
       "MAE Nugget": 0.5886,
@@ -97,6 +108,8 @@
       "Jenis": "Baseline",
       "MAE validasi Agu–Sep": null,
       "MAE gabungan": 1.8078,
+      "RMSE gabungan": 2.5285,
+      "WAPE gabungan (%)": 80.8998,
       "MAPE gabungan (%)": 80.8201,
       "MAE Strudel": 3.1323,
       "MAE Nugget": 0.3386,

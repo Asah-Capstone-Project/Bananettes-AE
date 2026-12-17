@@ -100,8 +100,8 @@ def skor_validasi(semua: pd.DataFrame, model) -> dict[float, float]:
     for awal, akhir in LIPATAN:
         latih = semua[semua["tanggal"] < awal]
         val = semua[(semua["tanggal"] >= awal) & (semua["tanggal"] < akhir)]
-        m = clone(model).fit(latih[pp.FITUR], latih["laku"])
-        p = m.predict_proba(val[pp.FITUR])[:, 1]
+        m = clone(model).fit(latih[pp.FITUR_KLASIFIKASI], latih["laku"])
+        p = m.predict_proba(val[pp.FITUR_KLASIFIKASI])[:, 1]
         for a in AMBANG:
             per_ambang[a].append(f1m(val["laku"], (p >= a).astype(int)))
     return {a: float(np.mean(v)) for a, v in per_ambang.items()}
@@ -174,8 +174,8 @@ def main() -> None:
     baris = {}
     for jenis in GRID:
         r = terbaik[jenis]
-        m = buat_model(jenis, (None if r["class_weight"] == "tidak" else "balanced"), r["_param"]).fit(latih[pp.FITUR], latih["laku"])
-        uji[f"peluang {jenis}"] = m.predict_proba(uji[pp.FITUR])[:, 1]
+        m = buat_model(jenis, (None if r["class_weight"] == "tidak" else "balanced"), r["_param"]).fit(latih[pp.FITUR_KLASIFIKASI], latih["laku"])
+        uji[f"peluang {jenis}"] = m.predict_proba(uji[pp.FITUR_KLASIFIKASI])[:, 1]
         uji[jenis] = (uji[f"peluang {jenis}"] >= r["ambang"]).astype(int)
         baris[jenis] = {"Jenis": "Model ML", "F1 makro validasi": float(r["F1 makro validasi"]), **metrik(uji["laku"], uji[jenis])}
     for k, yhat in prediksi_baseline(uji).items():
@@ -205,7 +205,7 @@ def main() -> None:
         "kelas": KELAS,
         "terpilih_berdasarkan_validasi": pilihan,
         "aturan_pemilihan": "F1 makro rata-rata validasi Agustus dan September tertinggi; data Oktober tidak dipakai",
-        "fitur": pp.FITUR,
+        "fitur": pp.FITUR_KLASIFIKASI,
         "keseimbangan_kelas": json.loads(seimbang.to_json(orient="index")),
         "f1_validasi": {k: round(v, 4) for k, v in kandidat.items()},
         "uji_oktober": json.loads(tabel.drop(columns="Jenis").astype(float).round(4).to_json(orient="index")),
@@ -215,10 +215,10 @@ def main() -> None:
     }
     if pilihan in GRID:
         r = terbaik[pilihan]
-        model = buat_model(pilihan, (None if r["class_weight"] == "tidak" else "balanced"), r["_param"]).fit(semua[pp.FITUR], semua["laku"])
+        model = buat_model(pilihan, (None if r["class_weight"] == "tidak" else "balanced"), r["_param"]).fit(semua[pp.FITUR_KLASIFIKASI], semua["laku"])
         meta["pengaturan"] = {"model": pilihan, "class_weight": r["class_weight"], "ambang": float(r["ambang"]),
                               **r["_param"]}
-        joblib.dump({"model": model, "ambang": float(r["ambang"]), "fitur": pp.FITUR, "versi": VERSI, "kelas": KELAS},
+        joblib.dump({"model": model, "ambang": float(r["ambang"]), "fitur": pp.FITUR_KLASIFIKASI, "versi": VERSI, "kelas": KELAS},
                     ARTEFAK / "klasifikasi_laku.joblib")
         print("Model deploy tersimpan:", ARTEFAK / "klasifikasi_laku.joblib")
     else:
