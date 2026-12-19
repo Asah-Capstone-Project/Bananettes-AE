@@ -6,7 +6,7 @@ Repo ini berisi layanan AI aplikasi Bananettes yang berjalan di Render, sesuai *
 **"Dokumentasi model dan layanan AI"** (Project Plan hlm. 7): permasalahan, sumber data, library, model dan API yang dipakai,
 preprocessing, tabel perbandingan model, daftar endpoint, dan cara penggunaan.
 
-- Layanan online: https://bananettes-ae-us.onrender.com (cek: `/health`, dokumentasi interaktif: `/docs`)
+- Layanan online: https://bananettes-ae-us.onrender.com/docs (cek: `/health`, dokumentasi interaktif: `/docs`)
 - Dipanggil oleh back-end Express, bukan langsung oleh front-end.
 
 ---
